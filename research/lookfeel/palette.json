@@ -1,0 +1,390 @@
+{
+ "_note": "Every hex value is an unsourced estimate made from worded descriptions. The source URL supports the material or its described colour, not the hex. Calibrate against imagery.",
+ "colours": {
+  "granite_pink_nw": {
+   "hex": "#B98A7E",
+   "note": "Fresh pink coarse granite, La Saline to Mouriers",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "granite_greypink_north": {
+   "hex": "#A8968F",
+   "note": "Greyish pink, most of the north coast",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "granite_palered_corbiere": {
+   "hex": "#B5836F",
+   "note": "Corbiere granite weathers pale red",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "granite_red_beauport": {
+   "hex": "#8F4A3C",
+   "note": "Beau Port aplogranite deep red weathering",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "granite_pinkgrey_montmado": {
+   "hex": "#AFA09B",
+   "note": "Slightly pinkish grey building stone",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "granite_pink_se": {
+   "hex": "#B08D80",
+   "note": "La Rocque pink-weathering granite",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "granite_yellow_longueville": {
+   "hex": "#B3A07C",
+   "note": "Longueville granite yellowish weathering",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "granite_grey_se": {
+   "hex": "#8E8C88",
+   "note": "Grey diorite and dioritic granite of the south-east",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "granite_wall_weathered": {
+   "hex": "#8C7F75",
+   "note": "Mixed lichened roadside wall stone",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalInteriorAgriculturalLand%2020091007%20SH.pdf"
+  },
+  "granite_dressed_ashlar": {
+   "hex": "#B0A29A",
+   "note": "Cut quoins, lintels, ashlar fronts",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "shale": {
+   "hex": "#6F6A5E",
+   "note": "Jersey Shale Formation; colour estimated",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "diorite_gabbro": {
+   "hex": "#55584F",
+   "note": "Sorel and Ronez dark rocks",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "andesite": {
+   "hex": "#5C6158",
+   "note": "Dark grey-green lavas",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "rhyolite": {
+   "hex": "#6E4A55",
+   "note": "Dark purple with pale pink flow bands (Giffard)",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "rhyolite_salmon": {
+   "hex": "#BC8470",
+   "note": "Salmon-pink ignimbrite, Bouley and Archirondel",
+   "source": "https://webapps.bgs.ac.uk/memoirs/docs/B01754.html"
+  },
+  "rozel_conglomerate": {
+   "hex": "#86503F",
+   "note": "Red-brown puddingstone",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalInteriorAgriculturalLand%2020091007%20SH.pdf"
+  },
+  "sand_st_ouen": {
+   "hex": "#D2B078",
+   "note": "Golden sand",
+   "source": "https://countrylife.co.uk/travel/shore-thing-finest-beaches-jersey-179115"
+  },
+  "sand_st_brelade": {
+   "hex": "#DCC499",
+   "note": "Fine pale golden sand",
+   "source": "https://www.jersey.com/beaches-in-jersey"
+  },
+  "sand_greve_de_lecq": {
+   "hex": "#C39562",
+   "note": "Red-yellow sand",
+   "source": "https://www.jersey.com/beaches-in-jersey"
+  },
+  "sand_plemont": {
+   "hex": "#D0AD77",
+   "note": "Golden cove sand",
+   "source": "https://www.jersey.com/beaches-in-jersey"
+  },
+  "sand_st_aubin": {
+   "hex": "#C6B08A",
+   "note": "Pale buff; hue estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalMarineIntertidalZone%2020091007%20SH.pdf"
+  },
+  "sand_grouville": {
+   "hex": "#C9B793",
+   "note": "Pale grey-buff; hue estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalMarineIntertidalZone%2020091007%20SH.pdf"
+  },
+  "sand_wet": {
+   "hex": "#9E8765",
+   "note": "Wet sand below the tide line; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalMarineIntertidalZone%2020091007%20SH.pdf"
+  },
+  "shingle": {
+   "hex": "#8B7D74",
+   "note": "Pebble beaches at Bouley and Bonne Nuit",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalMarineIntertidalZone%2020091007%20SH.pdf"
+  },
+  "lichen_black": {
+   "hex": "#24231F",
+   "note": "Splash-zone tar lichen band",
+   "source": "https://seabird.org/habitats/rocky-shore"
+  },
+  "lichen_orange": {
+   "hex": "#C58B2A",
+   "note": "Orange-yellow lichen on upper rock; estimated",
+   "source": "https://seabird.org/habitats/rocky-shore"
+  },
+  "lichen_grey": {
+   "hex": "#B9BBAE",
+   "note": "Grey crustose lichen; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalEnclosedValleys%2020091007%20SH.pdf"
+  },
+  "wrack_brown": {
+   "hex": "#4F421C",
+   "note": "Brown wrack on mid and low shore; estimated",
+   "source": "https://seabird.org/habitats/rocky-shore"
+  },
+  "sea_turquoise_north": {
+   "hex": "#1F8A8C",
+   "note": "Deep clear turquoise/aquamarine",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalMarineIntertidalZone%2020091007%20SH.pdf"
+  },
+  "sea_shallow_sand": {
+   "hex": "#6FB7A8",
+   "note": "Shallow water over sand; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalMarineIntertidalZone%2020091007%20SH.pdf"
+  },
+  "sea_deep": {
+   "hex": "#1E4E66",
+   "note": "Offshore summer water; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalMarineIntertidalZone%2020091007%20SH.pdf"
+  },
+  "sea_winter": {
+   "hex": "#5E6E66",
+   "note": "Grey-green gale water; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalMarineIntertidalZone%2020091007%20SH.pdf"
+  },
+  "render_white": {
+   "hex": "#ECE9E1",
+   "note": "White stucco and render; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "render_cream": {
+   "hex": "#E8DCBB",
+   "note": "Cream stucco; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "render_pale_yellow": {
+   "hex": "#E6CF8E",
+   "note": "Pale yellow town render; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "render_pink": {
+   "hex": "#DDB6A8",
+   "note": "Pale pink town render; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "render_pale_blue": {
+   "hex": "#B9CAD1",
+   "note": "Pale blue town render; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "render_unpainted": {
+   "hex": "#B5ADA0",
+   "note": "Lined unpainted render with quoins",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "slate_roof": {
+   "hex": "#4C5158",
+   "note": "Welsh or Norman slate",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Government%20and%20administration/R%20Jersey%20Heritage%20Historic%20Farmstead%20Report%201-3.pdf"
+  },
+  "pantile": {
+   "hex": "#A8553A",
+   "note": "Imported clay pantiles, weathered red-orange",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Government%20and%20administration/R%20Jersey%20Heritage%20Historic%20Farmstead%20Report%201-3.pdf"
+  },
+  "concrete_tile": {
+   "hex": "#6B5C54",
+   "note": "Bungalow and estate roofs; estimated",
+   "source": "https://en.wikipedia.org/wiki/Jersey"
+  },
+  "thatch_historic": {
+   "hex": "#8A7750",
+   "note": "Early roofing, rare today",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "brick": {
+   "hex": "#9A5443",
+   "note": "19th-century local brick",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "cast_iron": {
+   "hex": "#1F2122",
+   "note": "Railings and verandahs, painted black; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/ID%20JerseyDesignGuide2008%2020080912%20SH.pdf"
+  },
+  "glass_office": {
+   "hex": "#6E8C9B",
+   "note": "Glazed IFC facades; estimated",
+   "source": "https://steelconstruction.info/case-studies/multi-storey-office-buildings/international-finance-centre-jersey-ifc-5/"
+  },
+  "concrete_bunker": {
+   "hex": "#8F8B80",
+   "note": "Weathered German concrete; estimated",
+   "source": "https://en.wikipedia.org/wiki/Battery_Moltke"
+  },
+  "concrete_seawall": {
+   "hex": "#9B968A",
+   "note": "Anti-tank and sea wall face; estimated",
+   "source": "https://landmarkscout.com/anti-tank-wall-at-st-ouens-bay-jersey-united-kingdom"
+  },
+  "asphalt_worn": {
+   "hex": "#6E6D6B",
+   "note": "Sun-bleached road surface; estimated",
+   "source": "https://www.gov.je/sitecollectiondocuments/travel%20and%20transport/idjerseyhighwaycodepdf20090923clem.pdf"
+  },
+  "asphalt_fresh": {
+   "hex": "#39393B",
+   "note": "New surfacing; estimated",
+   "source": "https://www.gov.je/sitecollectiondocuments/travel%20and%20transport/idjerseyhighwaycodepdf20090923clem.pdf"
+  },
+  "granite_setts_town": {
+   "hex": "#9A928C",
+   "note": "Town paving and kerbs",
+   "source": "https://gov.je/News/2017/pages/pedestrianisationatcharingcross.aspx"
+  },
+  "road_yellow": {
+   "hex": "#E9C31E",
+   "note": "Give-way and no-waiting lines",
+   "source": "https://www.gov.je/sitecollectiondocuments/travel%20and%20transport/idjerseyhighwaycodepdf20090923clem.pdf"
+  },
+  "road_white": {
+   "hex": "#E8E8E2",
+   "note": "Lane lines and lettering",
+   "source": "https://www.gov.je/sitecollectiondocuments/travel%20and%20transport/idjerseyhighwaycodepdf20090923clem.pdf"
+  },
+  "sign_red": {
+   "hex": "#C8102E",
+   "note": "Sign borders, UK-style; estimated",
+   "source": "https://jerseylaw.je/laws/current/ro_69_2026"
+  },
+  "plate_rear_yellow": {
+   "hex": "#F7C600",
+   "note": "Rear number plate; estimated shade",
+   "source": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jersey"
+  },
+  "plate_front_white": {
+   "hex": "#F4F4F0",
+   "note": "Front number plate",
+   "source": "https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Jersey"
+  },
+  "gorse_flower": {
+   "hex": "#F0C312",
+   "note": "Bright yellow gorse",
+   "source": "https://gov.je/Environment/AccessCountryside/Pages/LesLandes.aspx"
+  },
+  "heather_flower": {
+   "hex": "#8E4E86",
+   "note": "Purple heather",
+   "source": "https://gov.je/Environment/AccessCountryside/Pages/LesLandes.aspx"
+  },
+  "heath_winter": {
+   "hex": "#5C4A3E",
+   "note": "Dormant heather; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalCharacterTypesAreasTerrestrialPartB%2020091007%20SH.pdf"
+  },
+  "bracken_summer": {
+   "hex": "#4F7A2E",
+   "note": "Green fronds; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalCharacterTypesAreasTerrestrialPartB%2020091007%20SH.pdf"
+  },
+  "bracken_autumn": {
+   "hex": "#B06A26",
+   "note": "Russet autumn bracken",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalCharacterTypesAreasTerrestrialPartB%2020091007%20SH.pdf"
+  },
+  "bracken_winter": {
+   "hex": "#7E4E2C",
+   "note": "Dead brown bracken",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalCharacterTypesAreasTerrestrialPartB%2020091007%20SH.pdf"
+  },
+  "grass_winter": {
+   "hex": "#4F6F2F",
+   "note": "Lush wet pasture; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalEnclosedValleys%2020091007%20SH.pdf"
+  },
+  "grass_spring": {
+   "hex": "#6E9A35",
+   "note": "Spring flush; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalEnclosedValleys%2020091007%20SH.pdf"
+  },
+  "grass_late_summer": {
+   "hex": "#A89C5C",
+   "note": "Parched headland turf; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalCharacterTypesAreasTerrestrialPartB%2020091007%20SH.pdf"
+  },
+  "dune_grass": {
+   "hex": "#A6A878",
+   "note": "Marram grey-green; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalCoastalPlain%2020091007%20SH.pdf"
+  },
+  "oak_summer": {
+   "hex": "#3E5E27",
+   "note": "Valley canopy; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalEnclosedValleys%2020091007%20SH.pdf"
+  },
+  "woodland_autumn": {
+   "hex": "#A5782C",
+   "note": "Autumn valley canopy; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalEnclosedValleys%2020091007%20SH.pdf"
+  },
+  "bare_branches": {
+   "hex": "#6A5E52",
+   "note": "Winter deciduous crowns; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalEnclosedValleys%2020091007%20SH.pdf"
+  },
+  "holm_oak": {
+   "hex": "#2F4030",
+   "note": "Dark evergreen",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalCharacterTypesAreasTerrestrialPartB%2020091007%20SH.pdf"
+  },
+  "pine": {
+   "hex": "#2C4634",
+   "note": "Monterey pine and cypress",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalEscarpment%2020091007%20SH.pdf"
+  },
+  "palm_leaf": {
+   "hex": "#6F7F45",
+   "note": "Cabbage palm foliage; estimated",
+   "source": "https://en.wikipedia.org/wiki/Jersey"
+  },
+  "hottentot_fig_leaf": {
+   "hex": "#6E8B3D",
+   "note": "Succulent mats; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalCharacterTypesAreasTerrestrialPartB%2020091007%20SH.pdf"
+  },
+  "daffodil": {
+   "hex": "#F4D21F",
+   "note": "Spring daffodils; estimated shade",
+   "source": "https://www.jerseyheritage.org/daffodils/"
+  },
+  "potato_foliage": {
+   "hex": "#3F6B2A",
+   "note": "Jersey Royal canopy; estimated",
+   "source": "https://jerseyroyals.co.uk/about-us/"
+  },
+  "potato_plastic": {
+   "hex": "#C9CFCE",
+   "note": "Clear sheeting seen at distance; estimated",
+   "source": "https://www.ruraljersey.co.uk/?p=13801"
+  },
+  "soil_ploughed": {
+   "hex": "#7A5A3C",
+   "note": "Loess-based loam; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalInteriorAgriculturalLand%2020091007%20SH.pdf"
+  },
+  "cow_jersey_fawn": {
+   "hex": "#A9784A",
+   "note": "Jersey cattle coat; estimated",
+   "source": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20CountrysideAppraisalEnclosedValleys%2020091007%20SH.pdf"
+  }
+ }
+}

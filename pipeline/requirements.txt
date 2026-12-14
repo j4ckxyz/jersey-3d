@@ -1,0 +1,11 @@
+# Python 3.12; versions are the ones the data was last built with
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
+pyproj==3.8.0
+rasterio==1.5.2
+pillow==13.0.0
+mapbox_earcut==2.1.0
+osmium==4.4.0
+scikit-image==0.26.0
+requests==2.34.2

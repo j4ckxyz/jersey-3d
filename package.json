@@ -1,0 +1,23 @@
+{
+  "name": "jersey3d",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Photorealistic, true-to-scale, first-person 3D map of Jersey (Channel Islands) for the browser.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "shot": "node tools/shot.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "puppeteer-core": "^26.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3"
+  }
+}

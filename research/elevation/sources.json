@@ -1,0 +1,511 @@
+{
+ "verified_on": "2026-12-14",
+ "aoi_wgs84": [
+  -2.3,
+  49.13,
+  -1.95,
+  49.32
+ ],
+ "tidal_levels_m_above_chart_datum": {
+  "HAT": 12.2,
+  "MHWS": 11.0,
+  "MHWN": 8.1,
+  "MSL": 6.03,
+  "MLWN": 4.0,
+  "MLWS": 1.4,
+  "LAT": 0.1
+ },
+ "chart_datum_in_local_ordnance_datum_m": -5.88,
+ "sources": [
+  {
+   "id": "gedtm30",
+   "name": "GEDTM30 v1.2 global ensemble DTM",
+   "publisher": "OpenGeoHub (mirrored by OpenTopography)",
+   "native_resolution": "1 arc-second (~30 m)",
+   "dsm_or_dtm": "DTM (modelled bare earth)",
+   "vertical_datum": "EGM2008 (EPSG:3855, from file name)",
+   "horizontal_crs": "EPSG:4326",
+   "acquisition_year": "model epoch 2006-2015",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "format": "Global COG, Float32; read a window with HTTP ranges (never download whole)",
+   "size_for_jersey": "AOI cut: 0.44 MB",
+   "jersey_coverage": "Yes, verified. RMSE 2.28 m, median -0.51 m vs 6,860 LiDAR ground points",
+   "redistribute_derived": "yes, with attribution",
+   "recommended_role": "land topography (primary)",
+   "notes": "Sea is nodata or about 0.",
+   "verification": [
+    {
+     "url": "https://opentopography.s3.sdsc.edu/raster/GEDTM30/GEDTM30_be/gedtm_rf_m_30m_s_20060101_20151231_go_epsg.4326.3855_v1.2.tif",
+     "status": 206,
+     "content_length": 432405638563,
+     "content_type": "image/tiff"
+    }
+   ]
+  },
+  {
+   "id": "glo30",
+   "name": "Copernicus DEM GLO-30",
+   "publisher": "ESA / Airbus (AWS Open Data)",
+   "native_resolution": "1 arc-second (~30 m; 30.9 x 20 m at this latitude)",
+   "dsm_or_dtm": "DSM",
+   "vertical_datum": "EGM2008",
+   "horizontal_crs": "EPSG:4326",
+   "acquisition_year": "2011-2015",
+   "licence": {
+    "name": "Copernicus WorldDEM-30 licence (free, redistribution with notice)",
+    "url": "https://docs.sentinel-hub.com/api/latest/static/files/data/dem/resources/license/License-COPDEM-30.pdf"
+   },
+   "format": "COG GeoTIFF, Float32",
+   "size_for_jersey": "W003 1.51 MB (whole of Jersey); W002 22.2 MB (only for lon -2.00 to -1.95)",
+   "jersey_coverage": "Yes, verified. RMSE 3.88 m, median +1.43 m vs LiDAR ground",
+   "redistribute_derived": "yes, with the Article 6 notice",
+   "recommended_role": "land fallback / land mask",
+   "notes": "Sea flattened to 0.",
+   "verification": [
+    {
+     "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_W003_00_DEM/Copernicus_DSM_COG_10_N49_00_W003_00_DEM.tif",
+     "status": 206,
+     "content_length": 1509793,
+     "content_type": "image/tiff"
+    },
+    {
+     "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N49_00_W002_00_DEM/Copernicus_DSM_COG_10_N49_00_W002_00_DEM.tif",
+     "status": 206,
+     "content_length": 22177325,
+     "content_type": "image/tiff"
+    }
+   ]
+  },
+  {
+   "id": "eu_dtm",
+   "name": "Continental Europe DTM 30 m (EU_DTM v0.3)",
+   "publisher": "OpenGeoHub (mirrored by OpenTopography)",
+   "native_resolution": "30 m",
+   "dsm_or_dtm": "DTM (modelled bare earth)",
+   "vertical_datum": "not verified",
+   "horizontal_crs": "EPSG:3035",
+   "acquisition_year": "model epoch 2000-2018",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   "format": "Europe COG, Float32",
+   "size_for_jersey": "AOI cut: 0.32 MB",
+   "jersey_coverage": "Yes, verified. RMSE 3.40 m, median -0.46 m",
+   "redistribute_derived": "yes, with attribution",
+   "recommended_role": "land alternative",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://opentopography.s3.sdsc.edu/raster/EU_DTM/EU_DTM_be/dtm_elev.lowestmode_gedi.eml_mf_30m_0..0cm_2000..2018_eumap_epsg3035_v0.3_OT.tif",
+     "status": 206,
+     "content_length": 15995548321,
+     "content_type": "image/tiff"
+    }
+   ]
+  },
+  {
+   "id": "aw3d30",
+   "name": "ALOS World 3D 30 m (AW3D30)",
+   "publisher": "JAXA (OpenTopography mirror)",
+   "native_resolution": "1 arc-second",
+   "dsm_or_dtm": "DSM",
+   "vertical_datum": "EGM96",
+   "horizontal_crs": "EPSG:4326",
+   "acquisition_year": "2006-2011",
+   "licence": {
+    "name": "JAXA terms of use (free incl. commercial, notify JAXA)",
+    "url": "https://earth.jaxa.jp/en/data/policy/"
+   },
+   "format": "GeoTIFF, Int16",
+   "size_for_jersey": "0.48 MB",
+   "jersey_coverage": "Yes, verified. RMSE 3.45 m, median +0.41 m",
+   "redistribute_derived": "yes, under JAXA terms",
+   "recommended_role": "cross-check only",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://opentopography.s3.sdsc.edu/raster/AW3D30/AW3D30_global/ALPSMLC30_N049W003_DSM.tif",
+     "status": 206,
+     "content_length": 482478,
+     "content_type": "image/tiff"
+    }
+   ]
+  },
+  {
+   "id": "nasadem",
+   "name": "NASADEM HGT",
+   "publisher": "NASA JPL (OpenTopography mirror)",
+   "native_resolution": "1 arc-second",
+   "dsm_or_dtm": "DSM (C-band)",
+   "vertical_datum": "EGM96",
+   "horizontal_crs": "EPSG:4326",
+   "acquisition_year": "2000",
+   "licence": {
+    "name": "NASA open data",
+    "url": "https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance"
+   },
+   "format": "GeoTIFF, Int16",
+   "size_for_jersey": "0.36 MB",
+   "jersey_coverage": "Yes, verified. RMSE 4.16 m, median +2.02 m",
+   "redistribute_derived": "yes",
+   "recommended_role": "none (superseded)",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://opentopography.s3.sdsc.edu/raster/NASADEM/NASADEM_be/NASADEM_HGT_n49w003.tif",
+     "status": 206,
+     "content_length": 361403,
+     "content_type": "image/tiff"
+    }
+   ]
+  },
+  {
+   "id": "emodnet",
+   "name": "EMODnet Bathymetry DTM (WCS coverage emodnet__mean)",
+   "publisher": "EMODnet Bathymetry Consortium",
+   "native_resolution": "1/16 arc-minute (~115 m x 75 m here)",
+   "dsm_or_dtm": "topo-bathymetric composite",
+   "vertical_datum": "Sea: LAT. Land cells match the local land datum (inferred: median +0.19 m vs LiDAR)",
+   "horizontal_crs": "EPSG:4326",
+   "acquisition_year": "2024 release (inputs of mixed age; includes Sentinel-2 satellite-derived bathymetry around the Channel Islands)",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://emodnet.ec.europa.eu/en/terms-use-emodnet-online-services-data-and-data-products"
+   },
+   "format": "GeoTIFF",
+   "size_for_jersey": "AOI: 0.47 MB (whole tile E4: 117 MB)",
+   "jersey_coverage": "Yes, verified, land and sea",
+   "redistribute_derived": "yes, with attribution",
+   "recommended_role": "seabed and intertidal (primary)",
+   "notes": "Not for navigation. High-resolution HR-DTM layers do not intersect the AOI.",
+   "verification": [
+    {
+     "url": "https://ows.emodnet-bathymetry.eu/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=emodnet__mean&subset=Lat(49.13,49.32)&subset=Long(-2.30,-1.95)&format=image/tiff",
+     "status": 200,
+     "content_length": null,
+     "content_type": "image/tiff"
+    },
+    {
+     "url": "https://downloads.emodnet-bathymetry.eu/v12/E4_2024.tif.zip",
+     "status": 206,
+     "content_length": 117330944,
+     "content_type": "application/zip"
+    }
+   ]
+  },
+  {
+   "id": "shom_atl100",
+   "name": "MNT bathymetrique de facade Atlantique (HOMONIM) 100 m",
+   "publisher": "SHOM",
+   "native_resolution": "0.001 degree (~100 m)",
+   "dsm_or_dtm": "bathymetry (Jersey land is nodata)",
+   "vertical_datum": "LAT (PBMA) or MSL (NM) editions",
+   "horizontal_crs": "EPSG:4326",
+   "acquisition_year": "2015",
+   "licence": {
+    "name": "Licence Ouverte 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+   },
+   "format": "7z archive of grids",
+   "size_for_jersey": "464 MB (PBMA) / 425 MB (NM), whole facade",
+   "jersey_coverage": "Yes by WMS preview; grid not downloaded",
+   "redistribute_derived": "yes, with attribution",
+   "recommended_role": "seabed cross-check",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_ATL100m_HOMONIM_PBMA_4326_PACK_DL/prepackage/MNT_FACADE_ATLANTIQUE_HOMONIM_PBMA/file/MNT_FACADE_ATLANTIQUE_HOMONIM_PBMA.7z",
+     "status": 206,
+     "content_length": 463729279,
+     "content_type": "application/x-7z-compressed"
+    },
+    {
+     "url": "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_ATL100m_HOMONIM_PBMA_4326_PACK_DL/prepackage/MNT_FACADE_ATLANTIQUE_HOMONIM_NM/file/MNT_FACADE_ATLANTIQUE_HOMONIM_NM.7z",
+     "status": 206,
+     "content_length": 425290891,
+     "content_type": "application/x-7z-compressed"
+    }
+   ]
+  },
+  {
+   "id": "shom_gnb20",
+   "name": "MNT topo-bathymetrique cotier du golfe normand-breton 20 m",
+   "publisher": "SHOM",
+   "native_resolution": "0.0002 degree (~20 m)",
+   "dsm_or_dtm": "topo-bathymetry",
+   "vertical_datum": "LAT or MSL editions",
+   "horizontal_crs": "EPSG:4326",
+   "acquisition_year": "2020",
+   "licence": {
+    "name": "Licence Ouverte 2.0",
+    "url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/"
+   },
+   "format": "7z, ArcGrid",
+   "size_for_jersey": "64 MB",
+   "jersey_coverage": "NO: published extent is lat 48.55-48.95, south of the AOI",
+   "redistribute_derived": "n/a",
+   "recommended_role": "rejected",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_COTIER_GNB_PAPI_SM_20m_PACK_DL/prepackage/MNT_COTIER_GOLFE_NORMAND_BRETON_PAPI_PBMA/file/MNT_COTIER_GOLFE_NORMAND_BRETON_PAPI_PBMA.7z",
+     "status": 206,
+     "content_length": 64554181,
+     "content_type": "application/x-7z-compressed"
+    },
+    {
+     "url": "https://services.data.shom.fr/INSPIRE/telechargement/prepackageGroup/MNT_COTIER_GNB_PAPI_SM_20m_PACK_DL/prepackage/MNT_COTIER_GOLFE_NORMAND_BRETON_PAPI_NM/file/MNT_COTIER_GOLFE_NORMAND_BRETON_PAPI_NM.7z",
+     "status": 206,
+     "content_length": 64248098,
+     "content_type": "application/x-7z-compressed"
+    }
+   ]
+  },
+  {
+   "id": "goj_trees",
+   "name": "JerseyTreeDetails (public view): crown polygons with ground, top and height",
+   "publisher": "Government of Jersey (ArcGIS Online)",
+   "native_resolution": "686,494 points, only where trees of 3 m or more exist",
+   "dsm_or_dtm": "ground + canopy heights from LiDAR",
+   "vertical_datum": "local land datum (inferred; max ground 136.7 m)",
+   "horizontal_crs": "EPSG:3857 (service)",
+   "acquisition_year": "2021 LiDAR",
+   "licence": {
+    "name": "No open licence: warranty disclaimer only, (c) Government of Jersey",
+    "url": "https://www.arcgis.com/home/item.html?id=7ce001414cad459c92cabfe88e972eb2"
+   },
+   "format": "ArcGIS FeatureServer JSON, 2,000 records per page",
+   "size_for_jersey": "sample of 6,860 kept (about 0.4 MB)",
+   "jersey_coverage": "Yes, verified",
+   "redistribute_derived": "NO, not without written permission",
+   "recommended_role": "validation only",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://services-eu1.arcgis.com/mUgkK1QjC37PAGmP/arcgis/rest/services/JerseyTreeDetails_public_view/FeatureServer/0?f=json",
+     "status": 206,
+     "content_length": 10605,
+     "content_type": "application/json; charset=utf-8"
+    },
+    {
+     "url": "https://services-eu1.arcgis.com/mUgkK1QjC37PAGmP/arcgis/rest/services/JerseyTreeDetails_public_view/FeatureServer/0/query?where=MOD(OBJECTID,100)%3D0&outFields=Latitude,Longitude,Ground,Height&returnGeometry=false&resultRecordCount=5&f=json",
+     "status": 206,
+     "content_length": 1254,
+     "content_type": "application/json; charset=utf-8"
+    }
+   ]
+  },
+  {
+   "id": "goj_contours",
+   "name": "MSP_Oceanography: depth contours and intertidal (Chart Datum) polygon",
+   "publisher": "Government of Jersey",
+   "native_resolution": "vector, 5 m contour interval",
+   "dsm_or_dtm": "contours",
+   "vertical_datum": "not stated",
+   "horizontal_crs": "EPSG:3109 (service)",
+   "acquisition_year": "not stated",
+   "licence": {
+    "name": "No open licence: illustrative-use disclaimer",
+    "url": "https://www.arcgis.com/home/item.html?id=5de6379169794667b375eb7e5ef1103a"
+   },
+   "format": "ArcGIS FeatureServer",
+   "size_for_jersey": "< 2 MB",
+   "jersey_coverage": "Yes",
+   "redistribute_derived": "NO, not without permission",
+   "recommended_role": "visual reference only",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://services-eu1.arcgis.com/mUgkK1QjC37PAGmP/arcgis/rest/services/MSP_Oceanography/FeatureServer?f=json",
+     "status": 206,
+     "content_length": 4345,
+     "content_type": "application/json; charset=utf-8"
+    }
+   ]
+  },
+  {
+   "id": "goj_lidar",
+   "name": "Government of Jersey LiDAR DTM / 3D model",
+   "publisher": "Government of Jersey",
+   "native_resolution": "1 m DTM (2017, per the 2021 flood risk assessment); later flights 2019/2021",
+   "dsm_or_dtm": "DTM and point data",
+   "vertical_datum": "local Ordnance Datum (assumed)",
+   "horizontal_crs": "Jersey Transverse Mercator (EPSG:3109, assumed)",
+   "acquisition_year": "2017, 2019, 2021",
+   "licence": {
+    "name": "Not open. Licensed on application (startup scheme or direct request)",
+    "url": "https://www.digital.je/initiatives/government-gis-data/"
+   },
+   "format": "not published",
+   "size_for_jersey": "unknown",
+   "jersey_coverage": "Yes (island-wide)",
+   "redistribute_derived": "only with permission",
+   "recommended_role": "ask for it",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://www.digital.je/initiatives/government-gis-data/",
+     "status": 206,
+     "content_length": 76437,
+     "content_type": "text/html; charset=UTF-8"
+    },
+    {
+     "url": "https://www.gov.je/SiteCollectionDocuments/Planning%20and%20building/R%20Jersey%20Strategic%20Flood%20Risk%20Assessment%202021%20AECOM.pdf",
+     "status": 206,
+     "content_length": 916564,
+     "content_type": "application/pdf"
+    }
+   ]
+  },
+  {
+   "id": "terrain_tiles",
+   "name": "Terrain Tiles (Mapzen / AWS)",
+   "publisher": "AWS Open Data",
+   "native_resolution": "up to z15 tiles; source EU-DEM ~25-30 m",
+   "dsm_or_dtm": "DSM-like blend",
+   "vertical_datum": "mixed (EGM)",
+   "horizontal_crs": "EPSG:3857",
+   "acquisition_year": "mixed",
+   "licence": {
+    "name": "Attribution per source",
+    "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+   },
+   "format": "GeoTIFF or Terrarium PNG tiles",
+   "size_for_jersey": "~0.5 MB per tile",
+   "jersey_coverage": "Yes (EU-DEM, SRTM, GMTED, ETOPO1). Tiles carry spurious minima below -1000 m",
+   "redistribute_derived": "yes, with attribution",
+   "recommended_role": "not recommended",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://s3.amazonaws.com/elevation-tiles-prod/geotiff/13/4048/2804.tif",
+     "status": 206,
+     "content_length": 563177,
+     "content_type": "image/tiff"
+    }
+   ]
+  },
+  {
+   "id": "esri_terrain3d",
+   "name": "Esri World Elevation Terrain3D",
+   "publisher": "Esri",
+   "native_resolution": "varies",
+   "dsm_or_dtm": "DTM/DSM blend",
+   "vertical_datum": "orthometric",
+   "horizontal_crs": "EPSG:3857",
+   "acquisition_year": "mixed",
+   "licence": {
+    "name": "Esri terms (no redistribution of extracted data)",
+    "url": "https://www.arcgis.com/home/item.html?id=7029fb60158543ad845c7e1527af11e4"
+   },
+   "format": "LERC tiles",
+   "size_for_jersey": "n/a",
+   "jersey_coverage": "Has real values to z16 at Les Platons; source list for Jersey not determined",
+   "redistribute_derived": "no",
+   "recommended_role": "rejected",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://services.arcgisonline.com/arcgis/rest/services/WorldElevation3D/Terrain3D/ImageServer/tile/15/11219/16192",
+     "status": 206,
+     "content_length": 33515,
+     "content_type": "application/octet-stream"
+    }
+   ]
+  },
+  {
+   "id": "ticon4",
+   "name": "TICON-4 tidal constants (St Helier)",
+   "publisher": "TUM / DGFI via SEANOE",
+   "native_resolution": "tide gauge (49.1833 N, 2.1167 W)",
+   "dsm_or_dtm": "harmonic constants",
+   "vertical_datum": "Admiralty Chart Datum",
+   "horizontal_crs": "WGS84",
+   "acquisition_year": "1992-2025 record",
+   "licence": {
+    "name": "CC BY 4.0",
+    "url": "https://doi.org/10.17882/109129"
+   },
+   "format": "CSV (amplitude cm, phase degrees)",
+   "size_for_jersey": "47 MB global; St Helier extract 6 KB",
+   "jersey_coverage": "Yes, 50 constituents",
+   "redistribute_derived": "yes, with attribution",
+   "recommended_role": "tide animation",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://www.seanoe.org/data/00980/109129/data/122848.csv",
+     "status": 206,
+     "content_length": 47420699,
+     "content_type": "application/force-download"
+    }
+   ]
+  },
+  {
+   "id": "datum_bodc",
+   "name": "St Helier datum: ACD = local Ordnance Datum - 5.88 m",
+   "publisher": "BODC and NTSLF",
+   "native_resolution": "n/a",
+   "dsm_or_dtm": "datum fact",
+   "vertical_datum": "Chart Datum / local OD",
+   "horizontal_crs": "n/a",
+   "acquisition_year": "current",
+   "licence": {
+    "name": "Web page, cite",
+    "url": "https://www.bodc.ac.uk/data/documents/nodb/277385/"
+   },
+   "format": "HTML",
+   "size_for_jersey": "n/a",
+   "jersey_coverage": "Yes",
+   "redistribute_derived": "facts only",
+   "recommended_role": "datum offset",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://www.bodc.ac.uk/data/documents/nodb/277385/",
+     "status": 200,
+     "content_length": null,
+     "content_type": "text/html;charset=ISO-8859-1"
+    },
+    {
+     "url": "https://ntslf.org/tides/datum",
+     "status": 200,
+     "content_length": 45591,
+     "content_type": "text/html; charset=utf-8"
+    }
+   ]
+  },
+  {
+   "id": "levels_ports",
+   "name": "St Helier tidal levels (Mariners' Handbook 2020, p.18)",
+   "publisher": "Ports of Jersey",
+   "native_resolution": "n/a",
+   "dsm_or_dtm": "tidal levels",
+   "vertical_datum": "Chart Datum",
+   "horizontal_crs": "n/a",
+   "acquisition_year": "2020",
+   "licence": {
+    "name": "Copyright; cite the figures, do not redistribute the PDF",
+    "url": "https://www.ports.je/tides/"
+   },
+   "format": "PDF",
+   "size_for_jersey": "7.7 MB",
+   "jersey_coverage": "Yes",
+   "redistribute_derived": "facts only",
+   "recommended_role": "tidal levels",
+   "notes": "",
+   "verification": [
+    {
+     "url": "https://cdn.ports.je/web/Download%202020%20Mariners%20Handbook%20and%20Tide%20Times%20pdf.pdf",
+     "status": 206,
+     "content_length": 7656161,
+     "content_type": "application/pdf"
+    }
+   ]
+  }
+ ]
+}

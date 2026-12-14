@@ -1,0 +1,312 @@
+{
+ "jersey_round_tower_conway_pattern": {
+  "period": "1778-1801",
+  "count": "22 round towers built (plus 1 square: Seymour)",
+  "plan": "circular, tapered (slight batter)",
+  "levels": {
+   "value": 4,
+   "note": "basement magazine, two loopholed floors, roof platform",
+   "sources": [
+    "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=CL0060",
+    "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=MN0179"
+   ]
+  },
+  "height_m": {
+   "value": 12.65,
+   "note": "measured for Archirondel only (41 ft 6 in); heights of other round towers unverified",
+   "sources": [
+    "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=MN0179"
+   ]
+  },
+  "diameter_m": {
+   "value": "8.5-10.3",
+   "note": "OSM footprints of Archirondel, Ouaisne, Greve de Lecq, First Tower",
+   "sources": [
+    "OpenStreetMap"
+   ]
+  },
+  "wall_thickness_m": {
+   "base": 1.98,
+   "top": 1.07,
+   "note": "Archirondel",
+   "sources": [
+    "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=MN0179"
+   ]
+  },
+  "door": "raised at first-floor level, originally reached by removable ladder",
+  "parapet": "four projecting stone machicolation boxes; masonry parapet; stone-paved roof",
+  "openings": "rings of small musket loopholes (brick-dressed) on upper floors plus small dressed-granite windows",
+  "materials": "local granite (rubble or squared blocks); some painted white or red/white on the seaward face as daymarks",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Coastal_fortifications_of_Jersey",
+   "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=BR0090",
+   "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=HE1431"
+  ]
+ },
+ "martello_tower_jersey": {
+  "period": "1808-1837",
+  "count": "8 built in Jersey (7 survive)",
+  "plan": "circular, oval or cam-shaped; squat, strongly battered; wall thicker on the seaward side",
+  "examples": [
+   {
+    "name": "Kempt",
+    "height_m": 10.7,
+    "diameter_m": 14.1,
+    "note": "HER says diameter 54 ft, others 27 ft; OSM 14.1 m",
+    "source": "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=OU0085"
+   },
+   {
+    "name": "Lewis's",
+    "height_m": 10.1,
+    "diameter_m": 11.6,
+    "wall_m": "2.7 front / 2.4 rear",
+    "source": "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=OU0092"
+   },
+   {
+    "name": "Victoria",
+    "height_m": 10.1,
+    "diameter_m": 9.8,
+    "source": "https://en.wikipedia.org/wiki/Victoria_Tower,_Jersey"
+   },
+   {
+    "name": "Icho",
+    "height_m": "8.5 (HER) or 12 (martellotowers.co.uk)",
+    "diameter_m": 12.8,
+    "source": "https://www.gov.je/citizen/Planning/Pages/HistoricEnvironmentDetail.aspx?r=CL0061"
+   },
+   {
+    "name": "Noirmont",
+    "height_m": "7 (Wikipedia) or 10 (OSM)",
+    "diameter_m": 7.9,
+    "source": "https://en.wikipedia.org/wiki/La_Tour_de_Vinde"
+   },
+   {
+    "name": "Portelet",
+    "height_m": 5.2,
+    "diameter_m": 8.2,
+    "source": "https://martellotowers.co.uk/portelet"
+   }
+  ],
+  "generic_british_martello": {
+   "height_m": "up to 12.2 (40 ft)",
+   "wall_thickness_m": 2.4,
+   "door_height_above_base_m": 3.0,
+   "floors": 2,
+   "source": "https://en.wikipedia.org/wiki/Martello_tower"
+  },
+  "parapet": "broad thick parapet around a flat gun platform with central pivot",
+  "openings": "very few; small first-floor windows; raised landward door"
+ },
+ "osm_tower_footprints": [
+  {
+   "name": "Portelet Tower",
+   "osm": "way/166663089",
+   "lat": 49.169977,
+   "lon": -2.177542,
+   "footprint_m": [
+    8.8,
+    8.8
+   ]
+  },
+  {
+   "name": "Ouaisne Round Tower",
+   "osm": "way/177647664",
+   "lat": 49.179771,
+   "lon": -2.18517,
+   "footprint_m": [
+    9.4,
+    9.4
+   ]
+  },
+  {
+   "name": "Round Tower",
+   "osm": "way/177647500",
+   "lat": 49.18442,
+   "lon": -2.192273,
+   "footprint_m": [
+    10.2,
+    10.1
+   ]
+  },
+  {
+   "name": "First Tower",
+   "osm": "way/177653887",
+   "lat": 49.19455,
+   "lon": -2.128436,
+   "footprint_m": [
+    8.5,
+    8.5
+   ]
+  },
+  {
+   "name": "La Rocco Tower",
+   "osm": "way/167176635",
+   "lat": 49.198299,
+   "lon": -2.234248,
+   "footprint_m": [
+    11.9,
+    11.9
+   ]
+  },
+  {
+   "name": "Kempt Tower",
+   "osm": "way/167176962",
+   "lat": 49.221176,
+   "lon": -2.227499,
+   "footprint_m": [
+    14.1,
+    14.0
+   ]
+  },
+  {
+   "name": "Lookout Tower (Napoleonic and WW2)",
+   "osm": "way/339915252",
+   "lat": 49.258131,
+   "lon": -2.227085,
+   "footprint_m": [
+    6.4,
+    4.0
+   ]
+  },
+  {
+   "name": "Beaumont Tower",
+   "osm": "way/177652405",
+   "lat": 49.196194,
+   "lon": -2.158052,
+   "footprint_m": [
+    10.2,
+    10.1
+   ]
+  },
+  {
+   "name": "Round Tower",
+   "osm": "way/177643690",
+   "lat": 49.245981,
+   "lon": -2.201023,
+   "footprint_m": [
+    9.0,
+    9.0
+   ]
+  },
+  {
+   "name": "Le Hocq Tower",
+   "osm": "way/166635713",
+   "lat": 49.166813,
+   "lon": -2.061847,
+   "footprint_m": [
+    5.5,
+    5.5
+   ]
+  },
+  {
+   "name": "Nicolle Tower",
+   "osm": "way/415860607",
+   "lat": 49.17345,
+   "lon": -2.070254,
+   "footprint_m": [
+    8.5,
+    5.5
+   ]
+  },
+  {
+   "name": "Platte Rocque Tower",
+   "osm": "way/177656587",
+   "lat": 49.164358,
+   "lon": -2.033928,
+   "footprint_m": [
+    9.4,
+    9.3
+   ]
+  },
+  {
+   "name": "Grouville #1 Tower",
+   "osm": "way/177656581",
+   "lat": 49.167925,
+   "lon": -2.028572,
+   "footprint_m": [
+    7.7,
+    7.6
+   ]
+  },
+  {
+   "name": "Grouville #5 Tower",
+   "osm": "way/177656578",
+   "lat": 49.179635,
+   "lon": -2.033204,
+   "footprint_m": [
+    6.1,
+    6.1
+   ]
+  },
+  {
+   "name": "Grouville #4 Tower",
+   "osm": "way/196117696",
+   "lat": 49.176876,
+   "lon": -2.03199,
+   "footprint_m": [
+    8.4,
+    8.3
+   ]
+  },
+  {
+   "name": "Grouville #2 Tower",
+   "osm": "way/177656584",
+   "lat": 49.171046,
+   "lon": -2.03016,
+   "footprint_m": [
+    8.3,
+    8.3
+   ]
+  },
+  {
+   "name": "Grouville #3 Tower",
+   "osm": "way/196117690",
+   "lat": 49.174013,
+   "lon": -2.030972,
+   "footprint_m": [
+    9.5,
+    9.3
+   ]
+  },
+  {
+   "name": "Victoria Tower",
+   "osm": "way/963002709",
+   "lat": 49.202518,
+   "lon": -2.02082,
+   "footprint_m": [
+    7.3,
+    7.3
+   ]
+  },
+  {
+   "name": "Archirondel Tower",
+   "osm": "way/177655837",
+   "lat": 49.211983,
+   "lon": -2.023573,
+   "footprint_m": [
+    10.3,
+    10.3
+   ]
+  },
+  {
+   "name": "Round Tower",
+   "osm": "way/177655839",
+   "lat": 49.218248,
+   "lon": -2.029745,
+   "footprint_m": [
+    7.4,
+    7.4
+   ]
+  },
+  {
+   "name": "Flicquet Tower",
+   "osm": "way/184920943",
+   "lat": 49.227976,
+   "lon": -2.02436,
+   "footprint_m": [
+    8.8,
+    8.7
+   ]
+  }
+ ]
+}

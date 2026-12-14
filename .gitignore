@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.venv/
+.cache/
+.DS_Store
+*.pyc
+__pycache__/
+# generated runtime data + optimised assets are deployed to the gh-pages branch, not kept on main
+public/data/
+public/assets/gen/
+# research: only the written-up findings are kept. Everything fetched while investigating (pages,
+# pictures, samples of data sets, some of them not ours to republish) and the throwaway scripts stay local.
+research/*/*
+!research/*/REPORT.md
+!research/*/sources.json
+!research/lookfeel/VISUAL_BIBLE.md
+!research/lookfeel/palette.json
+!research/landmarks/landmarks.json
+!research/landmarks/tower_types.json
+!research/assets/manifest.json
+shots/

@@ -1,0 +1,1164 @@
+{
+ "generated": "2026-12-14",
+ "aoi_wgs84": [
+  -2.3,
+  49.13,
+  -1.95,
+  49.32
+ ],
+ "test_points": {
+  "sthelier": [
+   -2.11,
+   49.185
+  ],
+  "corbiere": [
+   -2.249,
+   49.18
+  ],
+  "gorey": [
+   -2.019,
+   49.199
+  ]
+ },
+ "sources": [
+  {
+   "id": "sentinel2-l2a",
+   "name": "Copernicus Sentinel-2 L2A (Element84 Earth Search COGs)",
+   "use": "redistribute",
+   "recommended": true,
+   "gsd_m": 10,
+   "mgrs_tile": "30UWV",
+   "crs": "EPSG:32630",
+   "acquisition": "per scene, 2025-2026",
+   "coverage": "full AOI on the 11:17 UTC overpass; the 11:27 overpass misses all three test points",
+   "licence": "Copernicus Sentinel data: free, full and open; redistribution and adaptation allowed with 'Contains modified Copernicus Sentinel data <year>'",
+   "licence_url": "https://sentinel.esa.int/documents/247904/690755/Sentinel_Data_Legal_Notice",
+   "endpoint_type": "COG",
+   "url_pattern": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/{year}/{month}/{scene_id}/{B02|B03|B04|B08|TCI}.tif",
+   "verification": "HTTP 206 on a 1 KB range request for all 20 recommended asset URLs; CORS *",
+   "recommended_scenes": [
+    {
+     "id": "S2C_30UWV_20260525_0_L2A",
+     "datetime": "2026-05-25T11:17:33.297000Z",
+     "tile_cloud_pct": 0.009157,
+     "aoi_cloud_km2": 0.11,
+     "aoi_nir_land_km2": 128.0,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30UWV_20260525_0_L2A",
+     "role": "primary texture: late-spring green, near-neap higher water (inferred), some surf on west coast",
+     "assets": {
+      "B02": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/5/S2C_30UWV_20260525_0_L2A/B02.tif",
+       "status": 206,
+       "size_bytes": 169748047,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B03": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/5/S2C_30UWV_20260525_0_L2A/B03.tif",
+       "status": 206,
+       "size_bytes": 165235586,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B04": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/5/S2C_30UWV_20260525_0_L2A/B04.tif",
+       "status": 206,
+       "size_bytes": 157289623,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B08": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/5/S2C_30UWV_20260525_0_L2A/B08.tif",
+       "status": 206,
+       "size_bytes": 157515889,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "TCI": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/5/S2C_30UWV_20260525_0_L2A/TCI.tif",
+       "status": 206,
+       "size_bytes": 204019822,
+       "tiff_magic": "II",
+       "cors": "*"
+      }
+     }
+    },
+    {
+     "id": "S2C_30UWV_20250430_0_L2A",
+     "datetime": "2025-04-30T11:17:57.550000Z",
+     "tile_cloud_pct": 0.064797,
+     "aoi_cloud_km2": 0.07,
+     "aoi_nir_land_km2": 127.6,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30UWV_20250430_0_L2A",
+     "role": "alternative green scene, clean sea",
+     "assets": {
+      "B02": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/4/S2C_30UWV_20250430_0_L2A/B02.tif",
+       "status": 206,
+       "size_bytes": 164234341,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B03": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/4/S2C_30UWV_20250430_0_L2A/B03.tif",
+       "status": 206,
+       "size_bytes": 161750663,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B04": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/4/S2C_30UWV_20250430_0_L2A/B04.tif",
+       "status": 206,
+       "size_bytes": 148167570,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B08": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/4/S2C_30UWV_20250430_0_L2A/B08.tif",
+       "status": 206,
+       "size_bytes": 145028712,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "TCI": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/4/S2C_30UWV_20250430_0_L2A/TCI.tif",
+       "status": 206,
+       "size_bytes": 192677857,
+       "tiff_magic": "II",
+       "cors": "*"
+      }
+     }
+    },
+    {
+     "id": "S2A_30UWV_20250711_0_L2A",
+     "datetime": "2025-07-11T11:17:54.801000Z",
+     "tile_cloud_pct": 0.006065,
+     "aoi_cloud_km2": 0.01,
+     "aoi_nir_land_km2": 139.3,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30UWV_20250711_0_L2A",
+     "role": "low-water variant: more reef and beach exposed (inferred)",
+     "assets": {
+      "B02": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/7/S2A_30UWV_20250711_0_L2A/B02.tif",
+       "status": 206,
+       "size_bytes": 171897527,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B03": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/7/S2A_30UWV_20250711_0_L2A/B03.tif",
+       "status": 206,
+       "size_bytes": 167724213,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B04": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/7/S2A_30UWV_20250711_0_L2A/B04.tif",
+       "status": 206,
+       "size_bytes": 164094391,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B08": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/7/S2A_30UWV_20250711_0_L2A/B08.tif",
+       "status": 206,
+       "size_bytes": 162921908,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "TCI": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2025/7/S2A_30UWV_20250711_0_L2A/TCI.tif",
+       "status": 206,
+       "size_bytes": 210450171,
+       "tiff_magic": "II",
+       "cors": "*"
+      }
+     }
+    },
+    {
+     "id": "S2C_30UWV_20260624_0_L2A",
+     "datetime": "2026-06-24T11:17:35.062000Z",
+     "tile_cloud_pct": 0.865432,
+     "aoi_cloud_km2": 0.27,
+     "aoi_nir_land_km2": 126.9,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30UWV_20260624_0_L2A",
+     "role": "alternative near neap high water (inferred)",
+     "assets": {
+      "B02": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/6/S2C_30UWV_20260624_0_L2A/B02.tif",
+       "status": 206,
+       "size_bytes": 174274545,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B03": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/6/S2C_30UWV_20260624_0_L2A/B03.tif",
+       "status": 206,
+       "size_bytes": 168428910,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B04": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/6/S2C_30UWV_20260624_0_L2A/B04.tif",
+       "status": 206,
+       "size_bytes": 160550703,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "B08": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/6/S2C_30UWV_20260624_0_L2A/B08.tif",
+       "status": 206,
+       "size_bytes": 160489721,
+       "tiff_magic": "II",
+       "cors": "*"
+      },
+      "TCI": {
+       "url": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/30/U/WV/2026/6/S2C_30UWV_20260624_0_L2A/TCI.tif",
+       "status": 206,
+       "size_bytes": 214217766,
+       "tiff_magic": "II",
+       "cors": "*"
+      }
+     }
+    }
+   ],
+   "other_full_coverage_scenes": [
+    {
+     "id": "S2A_30UWV_20250402_0_L2A",
+     "datetime": "2025-04-02T11:17:46.793000Z",
+     "tile_cloud_pct": 0.012007,
+     "aoi_cloud_km2": 0.15,
+     "aoi_nir_land_km2": 123.9,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30UWV_20250402_0_L2A"
+    },
+    {
+     "id": "S2A_30UWV_20250810_0_L2A",
+     "datetime": "2025-08-10T11:17:49.730000Z",
+     "tile_cloud_pct": 1.071065,
+     "aoi_cloud_km2": 0.32,
+     "aoi_nir_land_km2": 137.2,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30UWV_20250810_0_L2A"
+    },
+    {
+     "id": "S2A_30UWV_20260527_0_L2A",
+     "datetime": "2026-05-27T11:17:52.163000Z",
+     "tile_cloud_pct": 3.758597,
+     "aoi_cloud_km2": 14.95,
+     "aoi_nir_land_km2": 141.4,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30UWV_20260527_0_L2A"
+    },
+    {
+     "id": "S2B_30UWV_20260729_0_L2A",
+     "datetime": "2026-07-29T11:17:36.202000Z",
+     "tile_cloud_pct": 5.005634,
+     "aoi_cloud_km2": 0.41,
+     "aoi_nir_land_km2": 156.5,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_30UWV_20260729_0_L2A"
+    },
+    {
+     "id": "S2C_30UWV_20260803_0_L2A",
+     "datetime": "2026-08-03T11:17:36.579000Z",
+     "tile_cloud_pct": 5.413526,
+     "aoi_cloud_km2": 8.1,
+     "aoi_nir_land_km2": 123.5,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30UWV_20260803_0_L2A"
+    },
+    {
+     "id": "S2C_30UWV_20260813_0_L2A",
+     "datetime": "2026-08-13T11:17:34.517000Z",
+     "tile_cloud_pct": 0.109674,
+     "aoi_cloud_km2": 0.04,
+     "aoi_nir_land_km2": 141.2,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30UWV_20260813_0_L2A"
+    },
+    {
+     "id": "S2A_30UWV_20260815_0_L2A",
+     "datetime": "2026-08-15T11:17:51.282000Z",
+     "tile_cloud_pct": 2.921755,
+     "aoi_cloud_km2": 0.22,
+     "aoi_nir_land_km2": 127.1,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_30UWV_20260815_0_L2A"
+    },
+    {
+     "id": "S2C_30UWV_20260912_0_L2A",
+     "datetime": "2026-09-12T11:17:33.696000Z",
+     "tile_cloud_pct": 7.551518,
+     "aoi_cloud_km2": 3.5,
+     "aoi_nir_land_km2": 139.4,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30UWV_20260912_0_L2A"
+    },
+    {
+     "id": "S2C_30UWV_20260922_0_L2A",
+     "datetime": "2026-09-22T11:17:35.921000Z",
+     "tile_cloud_pct": 0.022578,
+     "aoi_cloud_km2": 0.17,
+     "aoi_nir_land_km2": 132.0,
+     "boa_offset_already_applied": true,
+     "stac": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_30UWV_20260922_0_L2A"
+    }
+   ]
+  },
+  {
+   "id": "eox-2016",
+   "name": "EOX Sentinel-2 cloudless 2016",
+   "use": "redistribute",
+   "gsd_m": 10,
+   "acquisition": "2016 composite (2016 layer also uses 2017 data)",
+   "coverage": "full at test points, sea very dark",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://cloudless.eox.at/",
+   "endpoint_type": "WMTS/XYZ",
+   "url_pattern": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg",
+   "zoom": "matrix set defines up to z21; native detail about z14, higher zooms are upsampled",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 13,
+     "status": 200,
+     "bytes": 14411,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/13/2806/4047.jpg",
+     "file": "samples/eox/s2cloudless/sthelier_z13.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 13,
+     "status": 200,
+     "bytes": 3197,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/13/2807/4044.jpg",
+     "file": "samples/eox/s2cloudless/corbiere_z13.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 13,
+     "status": 200,
+     "bytes": 4107,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/13/2806/4050.jpg",
+     "file": "samples/eox/s2cloudless/gorey_z13.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 14,
+     "status": 200,
+     "bytes": 9206,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/14/5613/8095.jpg",
+     "file": "samples/eox/s2cloudless/sthelier_z14.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 14,
+     "status": 200,
+     "bytes": 2744,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/14/5614/8089.jpg",
+     "file": "samples/eox/s2cloudless/corbiere_z14.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 14,
+     "status": 200,
+     "bytes": 3501,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/14/5612/8100.jpg",
+     "file": "samples/eox/s2cloudless/gorey_z14.jpg"
+    }
+   ]
+  },
+  {
+   "id": "eox-2024",
+   "name": "EOX Sentinel-2 cloudless 2024",
+   "use": "redistribute non-commercial, share-alike",
+   "gsd_m": 10,
+   "acquisition": "2024 composite (2016 layer also uses 2017 data)",
+   "coverage": "full at test points, sea very dark",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://cloudless.eox.at/",
+   "endpoint_type": "WMTS/XYZ",
+   "url_pattern": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
+   "zoom": "matrix set defines up to z21; native detail about z14, higher zooms are upsampled",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 13,
+     "status": 200,
+     "bytes": 15290,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2806/4047.jpg",
+     "file": "samples/eox/s2cloudless-2024/sthelier_z13.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 13,
+     "status": 200,
+     "bytes": 1516,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2807/4044.jpg",
+     "file": "samples/eox/s2cloudless-2024/corbiere_z13.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 13,
+     "status": 200,
+     "bytes": 2331,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/13/2806/4050.jpg",
+     "file": "samples/eox/s2cloudless-2024/gorey_z13.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 14,
+     "status": 200,
+     "bytes": 11451,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/14/5613/8095.jpg",
+     "file": "samples/eox/s2cloudless-2024/sthelier_z14.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 14,
+     "status": 200,
+     "bytes": 2302,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/14/5614/8089.jpg",
+     "file": "samples/eox/s2cloudless-2024/corbiere_z14.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 14,
+     "status": 200,
+     "bytes": 2991,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/14/5612/8100.jpg",
+     "file": "samples/eox/s2cloudless-2024/gorey_z14.jpg"
+    }
+   ]
+  },
+  {
+   "id": "eox-2025",
+   "name": "EOX Sentinel-2 cloudless 2025",
+   "use": "redistribute non-commercial, share-alike",
+   "gsd_m": 10,
+   "acquisition": "2025 composite (2016 layer also uses 2017 data)",
+   "coverage": "full at test points, sea very dark",
+   "licence": "CC BY-NC-SA 4.0",
+   "licence_url": "https://cloudless.eox.at/",
+   "endpoint_type": "WMTS/XYZ",
+   "url_pattern": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/{z}/{y}/{x}.jpg",
+   "zoom": "matrix set defines up to z21; native detail about z14, higher zooms are upsampled",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 13,
+     "status": 200,
+     "bytes": 13818,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/13/2806/4047.jpg",
+     "file": "samples/eox/s2cloudless-2025/sthelier_z13.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 13,
+     "status": 200,
+     "bytes": 2987,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/13/2807/4044.jpg",
+     "file": "samples/eox/s2cloudless-2025/corbiere_z13.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 13,
+     "status": 200,
+     "bytes": 3373,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/13/2806/4050.jpg",
+     "file": "samples/eox/s2cloudless-2025/gorey_z13.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 14,
+     "status": 200,
+     "bytes": 10961,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/14/5613/8095.jpg",
+     "file": "samples/eox/s2cloudless-2025/sthelier_z14.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 14,
+     "status": 200,
+     "bytes": 2876,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/14/5614/8089.jpg",
+     "file": "samples/eox/s2cloudless-2025/corbiere_z14.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 14,
+     "status": 200,
+     "bytes": 4095,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/14/5612/8100.jpg",
+     "file": "samples/eox/s2cloudless-2025/gorey_z14.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 16,
+     "status": 200,
+     "bytes": 8838,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/16/22455/32383.jpg",
+     "file": "samples/eox/s2cloudless-2025/sthelier_z16.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 16,
+     "status": 200,
+     "bytes": 4615,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/16/22456/32358.jpg",
+     "file": "samples/eox/s2cloudless-2025/corbiere_z16.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 16,
+     "status": 200,
+     "bytes": 4016,
+     "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2025_3857/default/g/16/22451/32400.jpg",
+     "file": "samples/eox/s2cloudless-2025/gorey_z16.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ign-spot-2023",
+   "name": "IGN ORTHO-SAT SPOT 6/7 2023",
+   "use": "view only",
+   "recommended_reference": true,
+   "gsd_m": 1.5,
+   "acquisition": "2023 (IGN window March-September; exact date over Jersey not found)",
+   "coverage": "whole island (z11 mosaic, no missing tiles); higher water, clear",
+   "licence": "Service metadata says Licence Ouverte; imagery is Airbus DS SPOT, and the open-data agreement describes images acquired over French national territory. Status for Jersey pixels unclear: do not re-host.",
+   "attribution": "(c) AIRBUS DS 2023, IGN",
+   "licence_url": "https://data.geopf.fr/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&ID=IGNF_ORTHO-SAT_SPOT",
+   "endpoint_type": "WMTS",
+   "url_pattern": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg",
+   "zoom": "max 17 (18 returns 404)",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 13,
+     "status": 200,
+     "bytes": 12250,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2806&TILECOL=4047&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/sthelier_z13.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 13,
+     "status": 200,
+     "bytes": 4205,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2807&TILECOL=4044&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/corbiere_z13.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 13,
+     "status": 200,
+     "bytes": 4725,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2806&TILECOL=4050&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/gorey_z13.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 16,
+     "status": 200,
+     "bytes": 15164,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22455&TILECOL=32383&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/sthelier_z16.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 16,
+     "status": 200,
+     "bytes": 12976,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22456&TILECOL=32358&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/corbiere_z16.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 16,
+     "status": 200,
+     "bytes": 11850,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22451&TILECOL=32400&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/gorey_z16.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 17,
+     "status": 200,
+     "bytes": 11278,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=44910&TILECOL=64767&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/sthelier_z17.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 17,
+     "status": 200,
+     "bytes": 10391,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=44912&TILECOL=64717&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/corbiere_z17.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 17,
+     "status": 200,
+     "bytes": 11059,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=44902&TILECOL=64800&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/gorey_z17.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89820&TILECOL=129535&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/sthelier_z18.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89825&TILECOL=129434&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/corbiere_z18.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89804&TILECOL=129601&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2023&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2023/gorey_z18.txt"
+    }
+   ]
+  },
+  {
+   "id": "ign-spot-2024",
+   "name": "IGN ORTHO-SAT SPOT 6/7 2024",
+   "use": "view only",
+   "recommended_reference": true,
+   "gsd_m": 1.5,
+   "acquisition": "2024 (IGN window March-September; exact date over Jersey not found)",
+   "coverage": "whole island (z11 mosaic, no missing tiles); low water, hazy grey sea",
+   "licence": "Service metadata says Licence Ouverte; imagery is Airbus DS SPOT, and the open-data agreement describes images acquired over French national territory. Status for Jersey pixels unclear: do not re-host.",
+   "attribution": "(c) AIRBUS DS 2024, IGN",
+   "licence_url": "https://data.geopf.fr/csw?SERVICE=CSW&VERSION=2.0.2&REQUEST=GetRecordById&ID=IGNF_ORTHO-SAT_SPOT",
+   "endpoint_type": "WMTS",
+   "url_pattern": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg",
+   "zoom": "max 17 (18 returns 404)",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 13,
+     "status": 200,
+     "bytes": 13840,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2806&TILECOL=4047&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/sthelier_z13.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 13,
+     "status": 200,
+     "bytes": 6386,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2807&TILECOL=4044&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/corbiere_z13.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 13,
+     "status": 200,
+     "bytes": 5928,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2806&TILECOL=4050&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/gorey_z13.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 16,
+     "status": 200,
+     "bytes": 15953,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22455&TILECOL=32383&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/sthelier_z16.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 16,
+     "status": 200,
+     "bytes": 14007,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22456&TILECOL=32358&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/corbiere_z16.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 16,
+     "status": 200,
+     "bytes": 9233,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22451&TILECOL=32400&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/gorey_z16.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 17,
+     "status": 200,
+     "bytes": 11860,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=44910&TILECOL=64767&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/sthelier_z17.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 17,
+     "status": 200,
+     "bytes": 10119,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=44912&TILECOL=64717&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/corbiere_z17.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 17,
+     "status": 200,
+     "bytes": 9994,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=17&TILEROW=44902&TILECOL=64800&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/gorey_z17.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89820&TILECOL=129535&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/sthelier_z18.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89825&TILECOL=129434&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/corbiere_z18.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89804&TILECOL=129601&LAYER=ORTHOIMAGERY.ORTHO-SAT.SPOT.2024&FORMAT=image/jpeg",
+     "file": "samples/ign/SPOT.2024/gorey_z18.txt"
+    }
+   ]
+  },
+  {
+   "id": "ign-other",
+   "name": "IGN other ortho layers (BD ORTHO, HR, THR, Pleiades, SPOT other years, RapidEye)",
+   "use": "none over Jersey",
+   "coverage": "no imagery at test points",
+   "tested": "ORTHOPHOTOS z13/16/18; BDORTHO/HR/THR z16; SPOT 2014,2016-2022,2025 z13; Pleiades 2013-15,2017,2019,2021,2022,2024-26 z14; RapidEye 2011 z13",
+   "result": "404 'No data found', or a blank white/transparent tile (852 or 1651 bytes)",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 13,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2806&TILECOL=4047&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/sthelier_z13.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 13,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2807&TILECOL=4044&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/corbiere_z13.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 13,
+     "status": 200,
+     "bytes": 1651,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=13&TILEROW=2806&TILECOL=4050&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/gorey_z13.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 16,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22455&TILECOL=32383&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/sthelier_z16.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 16,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22456&TILECOL=32358&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/corbiere_z16.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 16,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=16&TILEROW=22451&TILECOL=32400&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/gorey_z16.txt"
+    },
+    {
+     "point": "sthelier",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89820&TILECOL=129535&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/sthelier_z18.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89825&TILECOL=129434&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/corbiere_z18.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 18,
+     "status": 404,
+     "bytes": 137,
+     "url": "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX=18&TILEROW=89804&TILECOL=129601&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg",
+     "file": "samples/ign/orthophotos/gorey_z18.txt"
+    }
+   ]
+  },
+  {
+   "id": "esri-world-imagery",
+   "name": "Esri World Imagery",
+   "use": "view only / runtime stream under Esri terms",
+   "recommended_reference": true,
+   "gsd_m": 0.31,
+   "acquisition": "WorldView-3 (Vantor): 2025-09-08 at St Helier and Gorey (some cloud/haze), 2021-04-25 at La Corbiere",
+   "coverage": "full at test points to z19; z20 is a 'Map data not yet available' placeholder",
+   "licence": "Esri Master License Agreement; item page: not intended to export tiles for offline. No re-hosting.",
+   "licence_url": "https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9",
+   "attribution": "Esri, Vantor, Earthstar Geographics, and the GIS User Community",
+   "endpoint_type": "ArcGIS REST cached MapServer",
+   "url_pattern": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+   "metadata_url": "https://services.arcgisonline.com/arcgis/rest/services/World_Imagery/MapServer/identify",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 17,
+     "status": 200,
+     "bytes": 17777,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/44910/64767",
+     "file": "samples/esri/sthelier_z17.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 17,
+     "status": 200,
+     "bytes": 17351,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/44912/64717",
+     "file": "samples/esri/corbiere_z17.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 17,
+     "status": 200,
+     "bytes": 10559,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/17/44902/64800",
+     "file": "samples/esri/gorey_z17.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 19,
+     "status": 200,
+     "bytes": 13576,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/179640/259071",
+     "file": "samples/esri/sthelier_z19.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 19,
+     "status": 200,
+     "bytes": 13717,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/179651/258868",
+     "file": "samples/esri/corbiere_z19.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 19,
+     "status": 200,
+     "bytes": 7619,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/179609/259203",
+     "file": "samples/esri/gorey_z19.jpg"
+    },
+    {
+     "point": "sthelier",
+     "z": 20,
+     "status": 200,
+     "bytes": 2521,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/359281/518142",
+     "file": "samples/esri/sthelier_z20.jpg"
+    },
+    {
+     "point": "corbiere",
+     "z": 20,
+     "status": 200,
+     "bytes": 2521,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/359303/517737",
+     "file": "samples/esri/corbiere_z20.jpg"
+    },
+    {
+     "point": "gorey",
+     "z": 20,
+     "status": 200,
+     "bytes": 2521,
+     "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/20/359218/518407",
+     "file": "samples/esri/gorey_z20.jpg"
+    }
+   ]
+  },
+  {
+   "id": "oam-62544f63fe1b5d0006ae8d2e",
+   "name": "OpenAerialMap drone ortho: Grosnez Castle - 07/07/2021",
+   "use": "redistribute",
+   "gsd_m": 0.02,
+   "acquisition": "2021-07-07",
+   "bbox": [
+    -2.248143,
+    49.256457,
+    -2.245281,
+    49.258593
+   ],
+   "coverage": "one site only, a few hundred metres",
+   "licence": "CC-BY 4.0",
+   "attribution": "Sebastian Lawson / OpenAerialMap",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "endpoint_type": "XYZ + COG",
+   "url_pattern": "https://tiles.openaerialmap.org/62544f18fe1b5d0006ae8d2c/0/62544f18fe1b5d0006ae8d2d/{z}/{x}/{y}",
+   "cog": "https://oin-hotosm-temp.s3.amazonaws.com/62544f18fe1b5d0006ae8d2c/0/62544f18fe1b5d0006ae8d2d.tif",
+   "verification": "one z18 tile returned 200 with real imagery; COG 206 on range request"
+  },
+  {
+   "id": "oam-62544ed4fe1b5d0006ae8d2b",
+   "name": "OpenAerialMap drone ortho: Le Pinacle - 07/07/2021",
+   "use": "redistribute",
+   "gsd_m": 0.029,
+   "acquisition": "2021-07-07",
+   "bbox": [
+    -2.253992,
+    49.245787,
+    -2.25146,
+    49.249306
+   ],
+   "coverage": "one site only, a few hundred metres",
+   "licence": "CC-BY 4.0",
+   "attribution": "Sebastian Lawson / OpenAerialMap",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "endpoint_type": "XYZ + COG",
+   "url_pattern": "https://tiles.openaerialmap.org/62544e6cfe1b5d0006ae8d29/0/62544e6cfe1b5d0006ae8d2a/{z}/{x}/{y}",
+   "cog": "https://oin-hotosm-temp.s3.amazonaws.com/62544e6cfe1b5d0006ae8d29/0/62544e6cfe1b5d0006ae8d2a.tif",
+   "verification": "one z18 tile returned 200 with real imagery; COG 206 on range request"
+  },
+  {
+   "id": "gov-jersey-ortho",
+   "name": "Government of Jersey island orthophoto",
+   "use": "licensed purchase only",
+   "gsd_m": 0.1,
+   "acquisition": "flown annually; reseller page advertises July 2023 as latest (from search summary)",
+   "coverage": "whole island",
+   "licence": "Proprietary, (c) Government of Jersey; sold via Europa Technologies / Digimap (Jersey). Not on opendata.gov.je as far as searches showed.",
+   "licence_url": "https://www.gov.je/PlanningBuilding/JerseyMappingService/pages/digital.aspx",
+   "reseller_url": "https://europa.uk.com/map-data/jersey/government-of-jersey/aerial-photography",
+   "endpoint_type": "none public",
+   "tests": [
+    {
+     "url": "https://maps.gov.je/arcgis/rest/services/Aerial_Photos?f=json",
+     "result": "200, folder lists no services anonymously"
+    },
+    {
+     "url": "https://opendata.gov.je/api/3/action/package_search",
+     "result": "no response (timeout); dataset catalogue NOT verified"
+    },
+    {
+     "url": "https://roadworks.gov.je/arcgis/rest/services?f=json",
+     "result": "200, no imagery service"
+    }
+   ]
+  },
+  {
+   "id": "copernicus-vhr",
+   "name": "Copernicus VHR Image Mosaic 2018/2021",
+   "use": "unverified",
+   "gsd_m": 2,
+   "coverage": "NOT verified over Jersey (EEA area; UK/Crown Dependencies uncertain)",
+   "licence": "View service only, no download for the general public (per catalogue search results)",
+   "licence_url": "https://land.copernicus.eu/api/en/products/european-image-mosaic/very-high-resolution-image-mosaic-2021-true-colour-2m",
+   "endpoint_type": "ArcGIS ImageServer / WMS",
+   "url_pattern": "https://image.discomap.eea.europa.eu/arcgis/rest/services/GioLand/VHR_2021_LAEA/ImageServer",
+   "tests": [
+    {
+     "result": "HTTP 503 (EEA temporary disruption) on 2021 and 2018"
+    }
+   ]
+  },
+  {
+   "id": "maxar-open-data",
+   "name": "Maxar Open Data",
+   "use": "none",
+   "coverage": "none of the 55 event collections is named for Jersey or the Channel Islands",
+   "tests": [
+    {
+     "url": "https://maxar-opendata.s3.amazonaws.com/events/catalog.json",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "google",
+   "name": "Google Maps satellite",
+   "use": "runtime stream only, with own account",
+   "gsd_m": "not verified for Jersey",
+   "acquisition": "not verified",
+   "coverage": "not tested (no key)",
+   "rehost": "No (terms bar caching, rehosting, and building 3D/terrain models from content)",
+   "runtime_streaming": "Map Tiles API with key and billing, Google logo and data attribution; draping on own terrain looks prohibited",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 16,
+     "status": 403,
+     "bytes": 691,
+     "url": "https://tile.googleapis.com/v1/2dtiles/16/32383/22455",
+     "file": "samples/commercial/google/sthelier_z16.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 16,
+     "status": 403,
+     "bytes": 691,
+     "url": "https://tile.googleapis.com/v1/2dtiles/16/32358/22456",
+     "file": "samples/commercial/google/corbiere_z16.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 16,
+     "status": 403,
+     "bytes": 691,
+     "url": "https://tile.googleapis.com/v1/2dtiles/16/32400/22451",
+     "file": "samples/commercial/google/gorey_z16.txt"
+    }
+   ]
+  },
+  {
+   "id": "mapbox",
+   "name": "Mapbox Satellite",
+   "use": "runtime stream only, with own account",
+   "gsd_m": "not verified for Jersey",
+   "acquisition": "not verified",
+   "coverage": "not tested (no key)",
+   "rehost": "No (primary caching clause NOT verified)",
+   "runtime_streaming": "Access token and Mapbox attribution",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 16,
+     "status": 401,
+     "bytes": 75,
+     "url": "https://api.mapbox.com/v4/mapbox.satellite/16/32383/22455.jpg90",
+     "file": "samples/commercial/mapbox/sthelier_z16.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 16,
+     "status": 401,
+     "bytes": 75,
+     "url": "https://api.mapbox.com/v4/mapbox.satellite/16/32358/22456.jpg90",
+     "file": "samples/commercial/mapbox/corbiere_z16.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 16,
+     "status": 401,
+     "bytes": 75,
+     "url": "https://api.mapbox.com/v4/mapbox.satellite/16/32400/22451.jpg90",
+     "file": "samples/commercial/mapbox/gorey_z16.txt"
+    }
+   ]
+  },
+  {
+   "id": "maptiler",
+   "name": "MapTiler Satellite",
+   "use": "runtime stream only, with own account",
+   "gsd_m": "not verified for Jersey",
+   "acquisition": "not verified",
+   "coverage": "not tested (no key)",
+   "rehost": "No (terms bar server-side cache, redistribution, bulk download)",
+   "runtime_streaming": "Key; direct requests from each end user; attribution; free plan is non-commercial",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 16,
+     "status": 403,
+     "bytes": 75,
+     "url": "https://api.maptiler.com/tiles/satellite-v2/16/32383/22455.jpg",
+     "file": "samples/commercial/maptiler/sthelier_z16.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 16,
+     "status": 403,
+     "bytes": 75,
+     "url": "https://api.maptiler.com/tiles/satellite-v2/16/32358/22456.jpg",
+     "file": "samples/commercial/maptiler/corbiere_z16.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 16,
+     "status": 403,
+     "bytes": 75,
+     "url": "https://api.maptiler.com/tiles/satellite-v2/16/32400/22451.jpg",
+     "file": "samples/commercial/maptiler/gorey_z16.txt"
+    }
+   ]
+  },
+  {
+   "id": "azure",
+   "name": "Bing / Azure Maps imagery",
+   "use": "runtime stream only, with own account",
+   "gsd_m": "not verified for Jersey",
+   "acquisition": "not verified",
+   "coverage": "not tested (no key)",
+   "rehost": "No (database/derivative restrictions)",
+   "runtime_streaming": "Bing Maps free accounts retired 2025-06-30, enterprise ends 2028-06-30; Azure Maps needs an account and key",
+   "tests": [
+    {
+     "point": "sthelier",
+     "z": 16,
+     "status": 401,
+     "bytes": 214,
+     "url": "https://atlas.microsoft.com/map/tile?api-version=2024-04-01&tilesetId=microsoft.imagery&zoom=16&x=32383&y=22455",
+     "file": "samples/commercial/azure/sthelier_z16.txt"
+    },
+    {
+     "point": "corbiere",
+     "z": 16,
+     "status": 401,
+     "bytes": 214,
+     "url": "https://atlas.microsoft.com/map/tile?api-version=2024-04-01&tilesetId=microsoft.imagery&zoom=16&x=32358&y=22456",
+     "file": "samples/commercial/azure/corbiere_z16.txt"
+    },
+    {
+     "point": "gorey",
+     "z": 16,
+     "status": 401,
+     "bytes": 214,
+     "url": "https://atlas.microsoft.com/map/tile?api-version=2024-04-01&tilesetId=microsoft.imagery&zoom=16&x=32400&y=22451",
+     "file": "samples/commercial/azure/gorey_z16.txt"
+    }
+   ]
+  }
+ ]
+}
