@@ -270,7 +270,7 @@ void main() {
   float ndv = max(dot(N, V), 1e-3);
   float sun = sunVisibilityDappled(vRel, vHeight);
   vec3 amb = mix(uAmbientGround, uAmbientSky, N.y * 0.5 + 0.5) * skyVisibility(vRel, vHeight);
-  vec3 col = albedo * (uKeyColor * (ndl * sun / PI) + amb);
+  vec3 col = albedo * (uKeyColor * (ndl * sun / PI) + amb + lampLight(vRel) * (max(N.y, 0.0) / PI));
 
   // direct highlight (GGX), sharp on wet ground
   float r = mix(max(rough, 0.3), 0.09, film);

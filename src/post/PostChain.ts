@@ -70,7 +70,7 @@ varying vec2 vUv;
 uniform sampler2D tScene;
 uniform sampler2D tBloom;
 uniform float uBloom;
-uniform float uNight;
+uniform float uCdPerUnit;   // cd/m2 that one unit of the picture stands for
 uniform float uTime;
 uniform float uVignette;
 uniform float uLookPower;
@@ -120,9 +120,11 @@ vec3 agx(vec3 color) {
 void main() {
   vec3 c = texture2D(tScene, vUv).rgb;
   if (uBloom > 0.0) c = mix(c, texture2D(tBloom, vUv).rgb, uBloom);
-  // scotopic vision: at night colour perception fades and shifts towards blue
+  // scotopic vision: in the dark, colour fades and shifts towards blue - in the dark parts of the
+  // picture only: a lit window or the pool of light under a lamp keeps its colour
   float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-  c = mix(c, l * vec3(0.62, 0.86, 1.32), uNight * 0.75);
+  float rods = 1.0 - smoothstep(-2.6, -0.2, log(max(l * uCdPerUnit, 1e-9)) * 0.4342945);
+  c = mix(c, l * vec3(0.62, 0.86, 1.32), rods * 0.75);
   vec2 q = vUv - 0.5;
   c *= 1.0 - uVignette * dot(q, q) * 1.4;
   c = agx(c);
@@ -141,12 +143,18 @@ uniform sampler2D tScene;
 uniform vec2 uStep;
 void main() {
   float acc = 0.0;
+  // how many of the sixteen samples are brighter than each of four levels, a factor of four apart:
+  // from these the meter finds how bright the brightest part of the picture is
+  vec4 n = vec4(0.0);
   for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
     vec2 o = (vec2(float(i), float(j)) - 1.5) * uStep;
     vec3 c = texture2D(tScene, vUv + o).rgb;
-    acc += log2(clamp(dot(c, vec3(0.2126, 0.7152, 0.0722)), 1e-6, 64.0));
+    float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    acc += log2(clamp(l, 1e-6, 64.0));
+    n += step(vec4(0.45, 1.8, 7.2, 28.8), vec4(l));
   }
-  gl_FragColor = vec4(acc / 16.0, 0.0, 0.0, 1.0);
+  // (two counts of 0..16 to a channel: whole numbers that a half float holds exactly)
+  gl_FragColor = vec4(acc / 16.0, n.x + 17.0 * n.y, n.z + 17.0 * n.w, 1.0);
 }
 `;
 
@@ -157,20 +165,33 @@ uniform sampler2D tLog;
 void main() {
   float acc = 0.0;
   float wsum = 0.0;
-  for (int i = 0; i < 32; i++) for (int j = 0; j < 18; j++) {
-    vec2 uv = (vec2(float(i), float(j)) + 0.5) / vec2(32.0, 18.0);
+  vec4 n = vec4(0.0);
+  for (int i = 0; i < 64; i++) for (int j = 0; j < 36; j++) {
+    vec2 uv = (vec2(float(i), float(j)) + 0.5) / vec2(64.0, 36.0);
     // favour the centre and the lower part of the frame (the land, not the sky)
     vec2 q = uv - vec2(0.5, 0.42);
     float w = exp(-dot(q, q) * 3.0) * mix(1.0, 0.45, smoothstep(0.55, 0.95, uv.y));
-    acc += texture2D(tLog, uv).r * w;
+    vec4 t = texelFetch(tLog, ivec2(i, j), 0);
+    acc += t.r * w;
     wsum += w;
+    vec2 hi2 = floor((t.gb + 0.5) / 17.0);
+    n += vec4(t.g - 17.0 * hi2.x, hi2.x, t.b - 17.0 * hi2.y, hi2.y);
+  }
+  // the shares of the picture above the four levels, as square roots (finer steps where they are small)
+  vec4 share = sqrt(n / (64.0 * 36.0 * 16.0));
+  if (gl_FragCoord.x > 1.0) {
+    gl_FragColor = vec4(share.zw, 0.0, 1.0);
+    return;
   }
   float m = clamp((acc / wsum + 20.0) / 40.0, 0.0, 1.0);
   float hi = floor(m * 255.0) / 255.0;
   float lo = fract(m * 255.0);
-  gl_FragColor = vec4(hi, lo, 0.0, 1.0);
+  gl_FragColor = vec4(hi, lo, share.xy);
 }
 `;
+
+/** the levels (pre-exposed luminance) above which the meter counts how much of the picture lies */
+export const METER_LEVELS = [0.45, 1.8, 7.2, 28.8];
 
 export class PostChain {
   sceneRT!: THREE.WebGLRenderTarget;
@@ -178,10 +199,13 @@ export class PostChain {
   opaqueRT!: THREE.WebGLRenderTarget;
   /** log2 of the weighted log-average luminance of the last metered frame (pre-exposed units) */
   meteredLog2 = Math.log2(0.15);
+  /** the shares of that frame brighter than METER_LEVELS (pre-exposed units) */
+  meteredOver = [0, 0, 0, 0];
+  /** counts the readings */
+  meterSerial = 0;
   /** exposure that was in force for the frame that produced meteredLog2 */
   meteredExposure = 1;
   meterValid = false;
-  night = 0;
   bloomStrength = 0.045;
   vignette = 0.22;
   /** AgX look: contrast (power on the log-encoded image) and saturation */
@@ -201,7 +225,7 @@ export class PostChain {
   private fxaaPass: FullscreenPass;
   private meterAPass: FullscreenPass;
   private meterBPass: FullscreenPass;
-  private meterBuf = new Uint8Array(4);
+  private meterBuf = new Uint8Array(8);
   private meterPending = false;
   private frame = 0;
   private black: THREE.DataTexture;
@@ -218,7 +242,7 @@ export class PostChain {
       tScene: { value: null },
       tBloom: { value: this.black },
       uBloom: { value: 0 },
-      uNight: { value: 0 },
+      uCdPerUnit: { value: 1 },
       uTime: { value: 0 },
       uVignette: { value: 0.22 },
       uLookPower: { value: 1.22 },
@@ -233,7 +257,7 @@ export class PostChain {
       depthBuffer: false,
       generateMipmaps: false,
     });
-    this.meterB = new THREE.WebGLRenderTarget(1, 1, {
+    this.meterB = new THREE.WebGLRenderTarget(2, 1, {
       type: THREE.UnsignedByteType,
       format: THREE.RGBAFormat,
       minFilter: THREE.NearestFilter,
@@ -349,8 +373,8 @@ export class PostChain {
     state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
   }
 
-  /** Run bloom, metering, tone mapping and anti-aliasing from sceneRT to the canvas. */
-  finish(timeSec: number, exposure: number): void {
+  /** Run bloom, metering, tone mapping and anti-aliasing from sceneRT to the canvas. cdPerUnit: the luminance one unit of the picture stands for. */
+  finish(timeSec: number, exposure: number, cdPerUnit: number): void {
     const r = this.renderer;
     this.frame++;
     let bloomTex: THREE.Texture = this.black;
@@ -389,12 +413,15 @@ export class PostChain {
       this.meterBPass.render(r, this.meterB);
       this.meterPending = true;
       const exp = exposure;
-      r.readRenderTargetPixelsAsync(this.meterB, 0, 0, 1, 1, this.meterBuf)
+      r.readRenderTargetPixelsAsync(this.meterB, 0, 0, 2, 1, this.meterBuf)
         .then(() => {
-          const m = (this.meterBuf[0] + this.meterBuf[1] / 255) / 255;
+          const b = this.meterBuf;
+          const m = (b[0] + b[1] / 255) / 255;
           this.meteredLog2 = m * 40 - 20;
+          this.meteredOver = [b[2], b[3], b[4], b[5]].map((v) => (v / 255) * (v / 255));
           this.meteredExposure = exp;
           this.meterValid = true;
+          this.meterSerial++;
         })
         .catch(() => {
           this.meterValid = false;
@@ -408,7 +435,7 @@ export class PostChain {
     f.tScene.value = this.sceneRT.texture;
     f.tBloom.value = bloomTex;
     f.uBloom.value = this.quality.bloom ? this.bloomStrength : 0;
-    f.uNight.value = this.night;
+    f.uCdPerUnit.value = cdPerUnit;
     f.uTime.value = timeSec;
     f.uVignette.value = this.vignette;
     f.uLookPower.value = this.lookPower;

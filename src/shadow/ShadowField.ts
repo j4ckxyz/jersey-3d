@@ -4,6 +4,7 @@ import type { App, WorldModule } from '../core/App';
 import type { Quality } from '../core/quality';
 import { ROOT_SIZE, SAMPLES, WORLD_X0, WORLD_Z0, type TerrainData } from '../terrain/TerrainData';
 import { FS_VERT } from '../util/fullscreen';
+import { LAMP_UNIFORMS } from '../town/lamp.glsl';
 
 /**
  * Sun (and moon) shadows for the whole world, from height maps instead of shadow-map cameras.
@@ -193,6 +194,8 @@ export class ShadowField implements WorldModule {
     uShadowFine: { value: placeholder() as THREE.Texture },
     uShadowFineRect: { value: new THREE.Vector4(0, 0, 1, 0) },
     uShadowSolidInfo: { value: new THREE.Vector4(1, 1, 1, 0) },
+    // the street lamps' light, read by the same materials (town/StreetLights.ts fills these in)
+    ...LAMP_UNIFORMS,
   };
   /** soft things that cast shadows besides the terrain (trees): drawn from above into the near occluder map */
   readonly occluders = new THREE.Scene();
@@ -353,6 +356,33 @@ export class ShadowField implements WorldModule {
   /** Call when something that casts shadows has been added, removed or changed. */
   touch(): void {
     this.version++;
+  }
+
+  /** counts the changes to what casts shadows */
+  get changes(): number {
+    return this.version;
+  }
+
+  /**
+   * Draw the tops of the solid things (roofs), as heights above datum, into a map of `span`
+   * metres centred on (cx, cz); -1000 where there is none. The street lamps use it to find
+   * what stands between a lamp and the ground it would light. The target must be a float one
+   * with a red channel; x0, y0, size: the square of it to draw into.
+   */
+  drawRoofs(target: THREE.WebGLRenderTarget, cx: number, cz: number, span: number): void {
+    const r = this.renderer;
+    const prev = r.getRenderTarget();
+    const half = span / 2;
+    this.occUniforms.uOcc.value.set(cx, cz, 1 / half);
+    this.occUniforms.uOccBase.value = 0;
+    for (const o of this.solids.children) {
+      const rect = o.userData.rect as [number, number, number, number] | undefined;
+      o.visible = !o.userData.skirt && (!rect || !(rect[0] > cx + half || rect[1] > cz + half || rect[2] < cx - half || rect[3] < cz - half));
+    }
+    this.pass.material = this.fillMat;
+    this.draw(target, this.pass);
+    r.render(this.solids, this.cam);
+    r.setRenderTarget(prev);
   }
 
   idle(): boolean {

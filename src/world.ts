@@ -9,6 +9,7 @@ import { Terrain } from './terrain/Terrain';
 import { TerrainData } from './terrain/TerrainData';
 import { Buildings } from './town/Buildings';
 import { Roads } from './town/Roads';
+import { StreetLights } from './town/StreetLights';
 import { Trees } from './vegetation/Trees';
 
 export interface World {
@@ -19,6 +20,7 @@ export interface World {
   trees: Trees | null;
   roads: Roads | null;
   buildings: Buildings | null;
+  lights: StreetLights | null;
   /** stream in everything needed to stand at a place, so that arriving there is instant */
   prepare(lat: number, lon: number): Promise<void>;
 }
@@ -66,6 +68,11 @@ export async function attachWorld(app: App, progress: (f: number, msg: string) =
     app.scene.add(buildings.group);
     app.modules.push(buildings);
   }
+  const lights = await StreetLights.create(app, data.baseUrl, shadows);
+  if (lights) {
+    app.scene.add(lights.group);
+    app.modules.push(lights);
+  }
   app.modules.push(shadows); // last: it draws what the others have streamed in this frame
 
   app.ground = {
@@ -86,6 +93,7 @@ export async function attachWorld(app: App, progress: (f: number, msg: string) =
     trees,
     roads,
     buildings,
+    lights,
     prepare: async (lat, lon) => {
       const p = llToWorld(lat, lon);
       await Promise.all([data.preloadAt(p.x, p.z), buildings?.preloadAt(p.x, p.z)]);

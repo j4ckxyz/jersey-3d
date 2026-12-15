@@ -38,5 +38,7 @@ orthophoto replaces the open one in a single step (`pipeline/build_terrain.py`,
 * Measured: positions of mapped roads, buildings and the coast; land heights at 30 m; shore heights
   between the tides; canopy heights; ground colour at 10 m; the tide; sun, moon and stars.
 * Inferred by rule and marked as such in the data: houses along built-up streets that the map lacks
-  (they can be hidden), road widths, storeys, roof shapes, wall and roof materials, tree species.
-* Generated: facades (windows, doors, shop fronts), tree shapes, close-up surface detail.
+  (they can be hidden), road widths, storeys, roof shapes, wall and roof materials, tree species,
+  and the positions of street lamps (stood along streets mapped as lit, or in built-up areas).
+* Generated: facades (windows, doors, shop fronts), the rooms seen through windows, tree shapes,
+  close-up surface detail.

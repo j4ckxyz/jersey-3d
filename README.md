@@ -56,6 +56,11 @@ open data ──► pipeline/ (Python) ──► public/data/ (tiles) ──► 
 * **Shadows from height maps.** Terrain and trees are swept into "shadow height" maps; buildings
   draw their shadows into them exactly (`src/shadow/ShadowField.ts`). The cost does not depend on how
   much is in view, so shadows are affordable on a small GPU.
+* **Night from a light map.** After dusk some 6 000 street lamps come on. Their light is drawn from
+  above into a map that every material reads (`src/town/StreetLights.ts`), with the buildings
+  standing in its way, so a whole lit town costs two texture reads a pixel. Windows show the rooms
+  behind them; shop fronts light the pavement; from across the bay the lamps are points of light.
+  Exposure is held where lit windows keep their colour, as glare holds the eye's.
 * **Streaming.** Terrain is a quadtree of 16-bit height tiles (512 m at the finest level, 2 m
   posts); roads, buildings and trees come as 512 m tiles of compact binary records, decoded in web
   workers. About 60 MB describes the island; a visit typically downloads 10 - 20 MB.
@@ -68,7 +73,7 @@ src/sky         atmosphere, sun / moon / stars, exposure
 src/terrain     height tiles, land cover, the ground shader
 src/sea         tide prediction (harmonic, St Helier), waves, the water shader
 src/vegetation  procedural trees, foliage textures, seasons
-src/town        roads and buildings (procedural facades)
+src/town        roads, buildings (procedural facades and interiors), street lamps
 src/shadow      the shadow field
 src/post        tone mapping, bloom, anti-aliasing
 src/ui          the on-screen controls
@@ -98,6 +103,7 @@ python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt
 .venv/bin/python -I pipeline/build_terrain.py --tiles
 .venv/bin/python -I pipeline/build_surface.py        # land cover and ground colour
 .venv/bin/python -I pipeline/build_canopy.py         # trees
+.venv/bin/python -I pipeline/build_lights.py         # street lamps along the lit streets
 .venv/bin/python -I pipeline/build_materials.py
 .venv/bin/python -I pipeline/build_foliage.py
 .venv/bin/python -I pipeline/build_places.py
@@ -138,6 +144,9 @@ to be read with care:
   by rule; facades are generated, not photographed.
 * **Trees**: positions and heights from a 1 m canopy height model; species are inferred from
   satellite colour and setting.
+* **Street lamps** are not surveyed (OpenStreetMap has eighteen of them): they are stood every
+  25 - 45 m along the streets that are mapped as lit or lie in built-up areas. Which streets are lit
+  is about right; where exactly each column stands is not.
 * **Tides** are predicted from published harmonic constants for St Helier and agree with the tide
   tables to within a couple of decimetres. Not for navigation.
 

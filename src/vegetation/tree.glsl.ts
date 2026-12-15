@@ -29,6 +29,9 @@ float ditherNoise(vec2 p) {
   return fract((q.x + q.y) * q.z);
 }
 
+// what the street lamps throw on this part of the tree (/ pi)
+vec3 gTreeLamp = vec3(0.0);
+
 // N: the direction in which this part of the tree sees out of its crown; occ: how shut in it is.
 vec3 shadeTree(vec3 albedo, vec3 N, vec3 V, float occ, float leaf, float sun) {
   float ndl = dot(N, uKeyDir);
@@ -44,7 +47,7 @@ vec3 shadeTree(vec3 albedo, vec3 N, vec3 V, float occ, float leaf, float sun) {
   // wood stands under the crown: it sees more of the ground and the leaves than of the sky
   float up = (N.y * 0.5 + 0.5) * mix(0.45, 1.0, leaf);
   vec3 amb = mix(uAmbientGround, uAmbientSky, up) * (0.12 + 0.88 * open);
-  vec3 col = albedo * (light + amb);
+  vec3 col = albedo * (light + amb + gTreeLamp * (0.3 + 0.7 * open));
   // leaves are glossy: they give back a little of the sky, and glint towards the sun
   vec3 H = normalize(V + uKeyDir);
   float glint = pow(clamp(dot(N, H), 0.0, 1.0), 12.0) * 0.007 * sun;
@@ -90,6 +93,7 @@ varying vec3 vRel;
 varying vec2 vFade;
 varying vec3 vTint;
 varying float vSun;
+varying vec3 vLamp;
 ${SHADOW_PARS}
 
 void main() {
@@ -131,6 +135,8 @@ void main() {
   vTint *= mix(vec3(1.0), vec3(0.86 + 0.3 * h3, 0.9 + 0.2 * h3, 0.8 + 0.25 * fract(h3 * 7.7)), aData.x);
   // sunlight reaching this part past everything but the tree's own crown
   vSun = sunVisibilityFrom(rel, rel.y + uCamY, aInst1.w * 1.15 + 0.5);
+  // street lamps light a tree from the side and below, as far up as their lanterns
+  vLamp = lampLight(rel) * (0.159155 * (1.0 - smoothstep(4.0, 11.0, p.y)));
   rel.y -= dot(rel.xz, rel.xz) * uCurvature;
   gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * rel, 1.0);
 }
@@ -157,6 +163,7 @@ varying vec3 vRel;
 varying vec2 vFade;
 varying vec3 vTint;
 varying float vSun;
+varying vec3 vLamp;
 ${TREE_LIGHT}
 ${AERIAL_PARS}
 #endif
@@ -208,6 +215,7 @@ void main() {
   else gl_FragColor = vec4(N * 0.5 + 0.5, leaf > 0.5 ? 1.0 - 0.5 * vLeafOcc.y : 0.49 * (1.0 - vLeafOcc.y));
 #else
   if (leaf > 0.5) albedo *= vTint;
+  gTreeLamp = vLamp;
   vec3 col = shadeTree(albedo, N, toEye, vLeafOcc.y, leaf, vSun);
   col = applyAerial(col, vRel + vec3(0.0, uCamY, 0.0), vec3(0.0, uCamY, 0.0));
   gl_FragColor = vec4(col, 1.0);
@@ -263,6 +271,7 @@ varying vec2 vFade;
 varying vec3 vTint;
 varying vec2 vTurn;         // cos, sin of the tree's turn
 varying float vSun;
+varying vec3 vLamp;
 ${SHADOW_PARS}
 
 void main() {
@@ -302,6 +311,7 @@ void main() {
   float h2 = fract(aInst1.z * 13.77);
   vTint = vec3(0.90 + 0.22 * h1, 0.92 + 0.14 * h2, 0.82 + 0.3 * h1) * (0.88 + 0.24 * h2);
   vSun = sunVisibilityFrom(rel, rel.y + uCamY, fb.y * aInst1.x * 1.15 + 0.5);
+  vLamp = lampLight(rel) * (0.159155 * (1.0 - smoothstep(4.0, 11.0, rel.y - foot.y)));
   rel.y -= dot(rel.xz, rel.xz) * uCurvature;
   gl_Position = projectionMatrix * vec4(mat3(viewMatrix) * rel, 1.0);
 }
@@ -318,6 +328,7 @@ varying vec2 vFade;
 varying vec3 vTint;
 varying vec2 vTurn;
 varying float vSun;
+varying vec3 vLamp;
 ${TREE_LIGHT}
 ${AERIAL_PARS}
 
@@ -339,6 +350,7 @@ void main() {
   float occ = leaf > 0.5 ? (1.0 - nb.a) * 2.0 : 1.0 - nb.a * 2.0;
   vec3 albedo = a.rgb * a.rgb * mix(vec3(1.0), vTint, leaf);
   vec3 V = -normalize(vRel);
+  gTreeLamp = vLamp;
   vec3 col = shadeTree(albedo, N, V, clamp(occ, 0.0, 1.0), leaf, vSun);
   col = applyAerial(col, vRel + vec3(0.0, uCamY, 0.0), vec3(0.0, uCamY, 0.0));
   gl_FragColor = vec4(col, 1.0);

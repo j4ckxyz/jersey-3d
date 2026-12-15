@@ -47,6 +47,8 @@ export const G = {
   uOpaqueColor: { value: null as THREE.Texture | null },
   uOpaqueDepth: { value: null as THREE.Texture | null },
   uInvResolution: { value: new THREE.Vector2(1, 1) },
+  /** the share of shops with their lights on, 0..1 (town/Buildings.ts sets it; the light they spill on the pavement follows it) */
+  uShopsLit: { value: 0 },
 };
 
 export type Globals = typeof G;

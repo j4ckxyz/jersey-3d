@@ -235,7 +235,7 @@ void main() {
   float ndl = max(dot(N, uKeyDir), 0.0);
   float sun = sunVisibilityDappled(vRel, vHeight);
   vec3 amb = mix(uAmbientGround, uAmbientSky, N.y * 0.5 + 0.5) * skyVisibility(vRel, vHeight);
-  vec3 col = albedo * (uKeyColor * (ndl * sun / PI) + amb);
+  vec3 col = albedo * (uKeyColor * (ndl * sun / PI) + amb + lampLight(vRel) * ((0.35 + 0.65 * max(N.y, 0.0)) / PI));
   col += uKeyColor * (ggx(N, V, uKeyDir, clamp(rough, 0.3, 1.0), 0.035) * sun * 0.6);
   col = applyAerial(col, vRel + vec3(0.0, uCamY, 0.0), vec3(0.0, uCamY, 0.0));
 #ifdef SOLID
@@ -332,11 +332,14 @@ ${AERIAL_PARS}
 ${SHADOW_PARS}
 
 const vec3 UP = vec3(0.0, 1.0, 0.0);
+// street lamps: what they throw on the street in front of this face, and on the face itself (both / pi)
+vec3 gStreet = vec3(0.0);
+vec3 gLamp = vec3(0.0);
 
 vec3 lit(vec3 albedo, vec3 N, float sun, float ao) {
   float ndl = max(dot(N, uKeyDir), 0.0);
   vec3 amb = mix(uAmbientGround, uAmbientSky, N.y * 0.5 + 0.5) * ao;
-  return albedo * (uKeyColor * (ndl * sun / PI) + amb);
+  return albedo * (uKeyColor * (ndl * sun / PI) + amb + gLamp);
 }
 
 // What a pane of glass shows of the world in front of it: sky above, and below it the roofs
@@ -350,10 +353,148 @@ vec3 mirrored(vec3 R, float seed) {
   // the fronts over there face back this way: sunlit if the sun is behind the glass
   vec3 n2 = normalize(vec3(-R.x, 0.0, -R.z) + vec3(1.0e-4, 0.0, 0.0));
   vec3 amb = 0.5 * (uAmbientSky + uAmbientGround);
-  vec3 across = vec3(0.46, 0.44, 0.4) * (0.55 + 0.6 * nz.g) * (amb + uKeyColor * (max(dot(n2, uKeyDir), 0.0) * 0.55 / PI));
-  vec3 street = vec3(0.17, 0.165, 0.16) * (uAmbientSky + uKeyColor * (max(uKeyDir.y, 0.0) * 0.6 / PI));
+  vec3 across = vec3(0.46, 0.44, 0.4) * (0.55 + 0.6 * nz.g) * (amb + uKeyColor * (max(dot(n2, uKeyDir), 0.0) * 0.55 / PI) + gStreet * 0.45);
+  vec3 street = vec3(0.17, 0.165, 0.16) * (uAmbientSky + uKeyColor * (max(uKeyDir.y, 0.0) * 0.6 / PI) + gStreet);
   vec3 low = mix(street, across, smoothstep(-0.07, 0.01, R.y));
   return mix(low, sky, smoothstep(roofs - 0.015, roofs + 0.015, R.y));
+}
+
+// Shelves of goods along a wall of a shop. x: along the wall, y: up from the floor (m).
+vec3 shelves(vec3 wall, float x, float y, float h) {
+  if (y > 2.15 || y < 0.12) return wall;
+  vec2 c = floor(vec2(x / 0.17, y / 0.34));
+  vec2 f = fract(vec2(x / 0.17, y / 0.34));
+  float g = hash2(c + h);
+  // (most things on a shelf are no great colour; some are)
+  vec3 goods = mix(vec3(0.26, 0.25, 0.23) * (0.4 + g), 0.04 + 0.42 * vec3(fract(g * 7.3), fract(g * 13.7), fract(g * 3.1)), step(0.5, fract(g * 5.9)) * 0.7);
+  // each thing stands by itself, some taller than others, the dark of the shelf behind and above it
+  float thing = step(abs(f.x - 0.5), 0.3 + 0.17 * fract(g * 3.3)) * step(f.y, 0.5 + 0.42 * fract(g * 11.1)) * step(0.09, f.y);
+  vec3 col = mix(vec3(0.045), goods * (0.6 + 0.4 * f.y), thing);
+  col = mix(col, vec3(0.36, 0.35, 0.33), step(f.y, 0.09));
+  return mix(col, vec3(0.08), step(abs(fract(x / 0.9) - 0.5) * 0.9, 0.02));
+}
+
+// What is seen through a pane: the room behind it, as a box that the eye's ray is followed into.
+// o: where the ray comes through the glass - across from the middle of the room, up from its
+// floor (m); d: the way it goes (x along the wall, y up, z into the room); size: the room's
+// width, height and depth; h: a number of the room's own; shop: a shop, with shelves and a
+// counter, rather than a room of a house; day: the daylight on the wall outside (/ pi); lamp:
+// what the room's own light gives a white wall (radiance; nothing when it is off).
+vec3 room(vec2 o, vec3 d, vec3 size, float h, bool shop, vec3 day, vec3 lamp) {
+  o = vec2(clamp(o.x, -size.x * 0.5 + 0.02, size.x * 0.5 - 0.02), clamp(o.y, 0.02, size.y - 0.02));
+  d.z = max(d.z, 0.02);
+  float tz = size.z / d.z;
+  float tx = d.x > 0.0 ? (size.x * 0.5 - o.x) / max(d.x, 1e-4) : (-size.x * 0.5 - o.x) / min(d.x, -1e-4);
+  float ty = d.y > 0.0 ? (size.y - o.y) / max(d.y, 1e-4) : -o.y / min(d.y, -1e-4);
+  float t = min(tz, min(tx, ty));
+  vec3 q = vec3(o, 0.0) + d * t;
+  vec3 n;
+  vec3 alb;
+  float glow = 0.0;
+  vec3 tint = 0.35 + 0.45 * vec3(fract(h * 7.13), fract(h * 3.31), fract(h * 5.77));
+  vec3 wallC = shop ? vec3(0.62, 0.61, 0.58) : mix(vec3(0.66, 0.63, 0.57), tint, 0.3);
+  if (t == tz) {
+    // the wall at the back
+    n = vec3(0.0, 0.0, -1.0);
+    alb = wallC;
+    if (shop) {
+      alb = shelves(alb, q.x + h * 9.0, q.y, h * 3.0);
+    } else {
+      // a door in it, and a picture
+      float dx = (fract(h * 4.7) - 0.5) * (size.x - 1.2);
+      float door = step(abs(q.x - dx), 0.4) * step(q.y, 2.0);
+      alb = mix(alb, mix(vec3(0.6, 0.6, 0.58), vec3(0.2, 0.12, 0.06), step(0.5, fract(h * 2.9))) * (1.0 - 0.3 * step(abs(abs(q.x - dx) - 0.37), 0.03)), door);
+      float px = dx + (dx > 0.0 ? -1.0 : 1.0) * 1.1;
+      float pic = step(abs(q.x - px), 0.32) * step(abs(q.y - 1.55), 0.24);
+      alb = mix(alb, mix(vec3(0.08, 0.06, 0.04), 0.15 + 0.4 * tint.zxy, step(abs(q.x - px), 0.27) * step(abs(q.y - 1.55), 0.19)), pic);
+    }
+  } else if (t == tx) {
+    n = vec3(d.x > 0.0 ? -1.0 : 1.0, 0.0, 0.0);
+    alb = wallC * 0.96;
+    if (shop && q.z > 0.6) alb = shelves(alb, q.z + h * 5.0, q.y, h * 7.0 + n.x);
+  } else if (d.y > 0.0) {
+    n = vec3(0.0, -1.0, 0.0);
+    alb = vec3(0.7);
+    if (shop) {
+      // a ceiling of tiles, with lights let into it
+      vec2 g = abs(fract(q.xz / 1.2 + 0.5) - 0.5) * 1.2;
+      glow = 1.0 - smoothstep(0.06, 0.1, length(g));
+      alb *= 1.0 - 0.25 * step(0.285, max(abs(fract(q.x / 0.6) - 0.5), abs(fract(q.z / 0.6) - 0.5)) * 0.6);
+    }
+  } else {
+    n = vec3(0.0, 1.0, 0.0);
+    if (shop) {
+      // a floor of large tiles: their joints are what shows how deep the shop is
+      alb = mix(vec3(0.3, 0.27, 0.23), vec3(0.2, 0.2, 0.21), step(0.5, fract(h * 9.7)));
+      alb *= 1.0 - 0.4 * step(0.288, max(abs(fract(q.x / 0.6) - 0.5), abs(fract(q.z / 0.6) - 0.5)) * 0.6);
+    } else {
+      // boards, or a carpet
+      alb = mix(vec3(0.2, 0.125, 0.07) * (0.85 + 0.15 * step(0.5, fract(q.x / 0.14))), vec3(0.2, 0.2, 0.22), step(0.5, fract(h * 9.7)));
+    }
+  }
+  // things standing in the room between the glass and its walls
+  if (shop) {
+    // what is on show, just inside the window: a low stand, and on it things of some height
+    float td = 0.45 / d.z;
+    vec2 s = o + d.xy * td;
+    float cell = floor(s.x / 0.9 + h * 3.0);
+    float k = hash1(cell * 12.9898 + h * 78.233);
+    float ax = abs(fract(s.x / 0.9 + h * 3.0) - 0.5) * 0.9;
+    float tall = 0.3 + 1.05 * fract(k * 5.3);
+    float w = 0.07 + 0.13 * fract(k * 9.1);
+    float m = step(0.5, k) * step(ax, w) * step(s.y, 0.55 + tall) * step(0.55, s.y);
+    m = max(m, step(s.y, 0.55) * step(0.08, s.y)) * step(td, t);
+    if (m > 0.5) {
+      q = vec3(s, 0.45);
+      n = vec3(0.0, 0.3, -0.95);
+      alb = s.y < 0.55 ? vec3(0.4, 0.39, 0.37) : mix(vec3(0.3), 0.04 + 0.5 * vec3(fract(k * 7.3), fract(k * 13.7), fract(k * 3.1)), 0.45);
+      glow = 0.0;
+    } else {
+      // the counter, towards the back
+      float tc = (size.z - 1.3) / d.z;
+      vec2 c2 = o + d.xy * tc;
+      float side = fract(h * 6.1) < 0.5 ? -1.0 : 1.0;
+      if (tc < t && c2.y < 0.95 && (c2.x - side * size.x * 0.12) * side > -size.x * 0.25 && (c2.x - side * size.x * 0.12) * side < size.x * 0.3) {
+        q = vec3(c2, size.z - 1.3);
+        n = vec3(0.0, 0.0, -1.0);
+        alb = mix(vec3(0.17, 0.11, 0.065), vec3(0.5, 0.5, 0.48), step(0.9, c2.y));
+        glow = 0.0;
+      }
+    }
+  } else {
+    // something low along the back of the room: a sofa, a sideboard, a bed
+    float tf = (size.z - 0.9) / d.z;
+    vec2 f = o + d.xy * tf;
+    float fx = (fract(h * 8.3) - 0.5) * (size.x - 1.8);
+    float fh2 = 0.55 + 0.4 * fract(h * 6.7);
+    if (tf < t && f.y < fh2 && abs(f.x - fx) < 0.85) {
+      q = vec3(f, size.z - 0.9);
+      n = vec3(0.0, 0.25, -0.97);
+      alb = 0.1 + 0.3 * tint.yzx;
+      glow = 0.0;
+    }
+  }
+  // daylight falls in through the window and dies away into the room
+  vec3 light = day * ((0.5 * exp(-q.z * 0.55) + 0.04) * (0.6 + 0.4 * max(n.y, -n.z)));
+  float bulb = 0.0;
+  if (lamp.r + lamp.g + lamp.b > 0.0) {
+    if (shop) {
+      light += lamp * (0.55 + 0.3 * max(n.y, 0.0) + 0.15 * q.y / size.y);
+    } else {
+      // one light, hanging from the middle of the ceiling
+      vec3 lp = vec3((fract(h * 3.7) - 0.5) * 0.6, size.y - 0.42, size.z * 0.46);
+      vec3 r = lp - q;
+      float r2 = dot(r, r);
+      light += lamp * (2.2 * max(dot(n, r), 0.0) / (sqrt(r2) * max(r2, 0.35)) + 0.16);
+      // and the shade itself
+      vec3 lo = lp - vec3(o, 0.0);
+      float s = clamp(dot(lo, d) / dot(d, d), 0.0, t);
+      vec3 e = vec3(o, 0.0) + d * s - lp;
+      bulb = 1.0 - smoothstep(0.012, 0.03, dot(e, e) + 0.6 * e.y * e.y);
+    }
+  }
+  vec3 col = alb * light + lamp * (glow * 3.0);
+  return mix(col, lamp * 3.5, bulb);
 }
 
 float fresnelGlass(vec3 N, vec3 V) {
@@ -384,6 +525,15 @@ void main() {
   int style = (flags >> 2) & 7;
   bool isRoof = (flags & 1) != 0;
   float seed = vWall.w;
+  if (uLampNearRect.w > 0.0) {
+    if (isRoof) {
+      gLamp = lampLight(vRel) * (0.05 / PI);
+    } else {
+      vec2 o = Ng.xz / max(length(Ng.xz), 1e-4);
+      gStreet = lampLight(vRel + vec3(o.x, 0.0, o.y) * 1.6) / PI;
+      gLamp = lampLightWall(vRel, o, vUv.y) / PI;
+    }
+  }
 
   vec4 look = isRoof ? uRoofA[mat] : uWallA[mat];
   vec3 lookB = isRoof ? uRoofB[mat].rgb : uWallB[mat].rgb;
@@ -652,7 +802,9 @@ void main() {
         open = 1.0 - clamp(max(abs(q.x) - hw, max(-q.y, q.y - oh)) / (pe * 1.5) + 0.5, 0.0, 1.0);
       }
       float sunG = sunW * open;
-      vec3 irr = uKeyColor * (max(ndlW, 0.0) * sunG / PI) + mix(uAmbientGround, uAmbientSky, 0.5) * ao;
+      vec3 irr = uKeyColor * (max(ndlW, 0.0) * sunG / PI) + mix(uAmbientGround, uAmbientSky, 0.5) * ao + gLamp;
+      // the way the eye looks into the room behind the glass
+      vec3 dIn = vec3(-Vt.x, -Vt.y, Vt.z);
       // no two panes lie quite in one plane: each shows a slightly different piece of sky
       vec3 Ngl = normalize(Ng + T * ((fract(wHash * 13.7) - 0.5) * 0.07) + UP * ((fract(wHash * 29.3) - 0.5) * 0.07));
       vec3 R = reflect(-V, Ngl);
@@ -685,29 +837,29 @@ void main() {
         float fk = fract(sp * 0.1234);
         vec3 frame = style == 2 ? (fk < 0.7 ? vec3(0.05, 0.055, 0.06) : vec3(0.45)) : (fk < 0.72 ? vec3(0.72, 0.72, 0.7) : fk < 0.86 ? vec3(0.05, 0.055, 0.06) : vec3(0.15, 0.09, 0.05));
 
-        // what stands behind the glass
+        // what stands behind the glass: a room, with a light on in it or not (no two are lit alike)
         float kindW = hash2(vec2(wHash * 91.7, sp));
-        vec3 inside = irr * 0.035;
+        float litK = step(hash2(vec2(wHash * 37.1, sp * 0.33)), uNight.x);
+        vec3 lamp = mix(vec3(1.0, 0.66, 0.36), vec3(1.0, 0.8, 0.58), fract(wHash * 3.1)) * (uNight.y * litK * (0.5 + 1.0 * fract(wHash * 17.3)));
+        vec3 inside = room(vec2(p.x + bu - cx, p.y + sill), dIn, vec3(bw, sh - 0.32, 3.4 + 1.6 * fract(wHash * 5.1)), wHash + bi * 0.37 + si * 0.61, false, irr, lamp);
+        vec3 cloth = mix(vec3(0.3, 0.26, 0.2), vec3(0.2, 0.08, 0.07), step(0.5, fract(wHash * 13.3)));
         if (kindW < 0.32) {
-          // net curtains
-          inside = irr * vec3(0.5, 0.5, 0.47) * (0.85 + 0.15 * sin(p.x * 55.0 + wHash * 20.0));
+          // net curtains: they take the light of the street by day, of the room by night
+          vec3 net = (irr * 0.5 + lamp * 0.3) * vec3(1.0, 1.0, 0.94) * (0.85 + 0.15 * sin(p.x * 55.0 + wHash * 20.0));
+          inside = mix(inside, net, 0.82);
         } else if (kindW < 0.55) {
           // curtains drawn back to the sides
           float dr = smoothstep(0.55, 0.62, abs(p.x) / hw + 0.06 * sin(p.y * 9.0));
-          vec3 cloth = mix(vec3(0.3, 0.26, 0.2), vec3(0.2, 0.08, 0.07), step(0.5, fract(wHash * 13.3)));
-          inside = mix(inside, irr * cloth * (0.7 + 0.3 * sin(p.x * 40.0)), dr);
+          inside = mix(inside, (irr + lamp * 0.2) * cloth * (0.7 + 0.3 * sin(p.x * 40.0)), dr);
         } else if (kindW < 0.7) {
           // a blind part of the way down
           float bl = step(oh * (0.35 + 0.5 * fract(wHash * 5.7)), p.y);
-          inside = mix(inside, irr * vec3(0.46, 0.44, 0.38), bl);
+          inside = mix(inside, (irr * 0.9 + lamp * 0.28) * vec3(0.46, 0.44, 0.38), bl);
         }
-        // a light on in the room
-        float litK = step(hash2(vec2(wHash * 37.1, sp * 0.33)), uNight.x);
-        if (litK > 0.0) {
-          vec3 lamp = mix(vec3(1.0, 0.66, 0.36), vec3(1.0, 0.8, 0.58), fract(wHash * 3.1));
-          float drawn = step(0.45, fract(wHash * 7.9));
-          float fall = mix(0.55 + 0.45 * smoothstep(0.0, oh, p.y), 0.6 + 0.12 * sin(p.x * 50.0), drawn);
-          inside = inside * (1.0 - 0.6 * drawn) + lamp * (uNight.y * fall * mix(1.0, 0.55, drawn));
+        // after dark most people draw their curtains, and those glow with the light behind them
+        if (litK > 0.0 && kindW >= 0.32 && fract(wHash * 7.9) > 0.42) {
+          vec3 drawnC = mix(mix(cloth * 2.0, vec3(0.5, 0.42, 0.33), 0.55), vec3(0.62, 0.58, 0.5), step(0.4, fract(wHash * 23.1)));
+          inside = lamp * drawnC * (0.34 + 0.07 * sin(p.x * 50.0 + wHash * 9.0)) + irr * drawnC * 0.3;
         }
         vec3 glass = mix(inside, mirror, F) + glint;
         content = mix(glass, lit(frame, Ng, sunG, 0.85), mFrame);
@@ -729,17 +881,11 @@ void main() {
         }
         content = mix(door, lit(vec3(0.72, 0.72, 0.7), Ng, sunG, 0.85), mFrame);
       } else if (otype == 3) {
-        // a shop window: things on show, lit from inside
+        // a shop window: the shop behind it, the whole width of the house, lit or not
         float mFrame = 1.0 - clamp((edgeD - 0.05) / pe + 0.5, 0.0, 1.0);
-        // the display: a low platform with things on it, a back wall, lights in the ceiling
-        vec2 cellS = floor(vec2((p.x + bi * 7.0) * 1.3, 0.0));
-        float h = hash2(cellS + sp);
-        float tall = (0.35 + 0.9 * fract(h * 5.3)) * step(0.35, h);
-        float thing = band(p.y, 0.0, tall, pv) * band(abs(fract((p.x + bi * 7.0) * 1.3) - 0.5), 0.0, 0.18 + 0.2 * fract(h * 9.1), pu * 1.3) * (1.0 - smoothstep(0.03, 0.1, pe));
-        vec3 goods = vec3(fract(h * 7.3), fract(h * 13.7), fract(h * 3.1)) * 0.35 + 0.12;
-        vec3 back = vec3(0.34, 0.32, 0.29) * (0.55 + 0.45 * smoothstep(0.0, oh, p.y)) * (0.9 + 0.2 * hash1(sp * 0.731));
         float litS = step(hash1(sp * 0.557), uNight.z);
-        vec3 inside = (irr * 0.1 + vec3(1.0, 0.93, 0.82) * (uNight.w * litS)) * mix(back, goods, thing);
+        vec3 shopLamp = mix(vec3(1.0, 0.93, 0.82), vec3(0.92, 0.97, 1.0), step(0.6, hash1(sp * 0.811))) * (uNight.w * litS);
+        vec3 inside = room(vec2(p.x - cx + u - L * 0.5, p.y + (sv - cy)), dIn, vec3(L - 0.3, sh - 0.34, 5.5 + 3.0 * hash1(sp * 0.731)), sp * 0.173, true, irr, shopLamp);
         vec3 glass = mix(inside, mirror, F) + glint;
         content = mix(glass, lit(vec3(0.04, 0.04, 0.045), Ng, sunG, 0.85), mFrame);
       } else {
@@ -755,7 +901,9 @@ void main() {
       if (lodK > 0.0 && otype == 1) {
         // the same wall from afar: its windows as a darker, glossier tint
         float cover = clamp((2.0 * hw * oh) / (bw * sh), 0.0, 0.6) * (1.0 - blank);
-        col = mix(col, mix(col, mix(irr * 0.1, mirror, F), cover), lodK);
+        // (the lights that are on in them, spread over them all)
+        vec3 lights = vec3(1.0, 0.73, 0.47) * (uNight.x * uNight.y * 0.4);
+        col = mix(col, mix(col, mix(irr * 0.1 + lights, mirror, F), cover), lodK);
       }
     } else if (lodK > 0.0 && windowed && otype == 0 && si > -0.5 && si < nst - 0.5) {
       float cover = clamp((ww * wh) / (bw * sh), 0.0, 0.6) * (1.0 - blank);

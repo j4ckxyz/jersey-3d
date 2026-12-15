@@ -234,6 +234,8 @@ export class SkySystem {
   /** ambient cube, un-exposed x exposure (i.e. ready to use), order +x -x +y -y +z -z */
   readonly ambientCube = [0, 1, 2, 3, 4, 5].map(() => new THREE.Vector3(0.1, 0.1, 0.1));
   envTexture: THREE.Texture | null = null;
+  /** what the street lamps around the viewer throw on the ground when they are lit, lux (town/StreetLights.ts) */
+  lampLux = 0;
   /** exposure the environment map / ambient cube were captured with */
   envExposure = 1;
   onEnvironmentChanged: (() => void) | null = null;
@@ -357,7 +359,8 @@ export class SkySystem {
     const skyDay = 0.13 * Math.min(1, Math.max(0, (alt + 2) / 12)) + 0.02;
     const twilight = Math.pow(10, Math.min(0, (alt + 0.5) * 0.42)); // ~ -1 decade per 2.4 deg below the horizon
     const eSky = Math.max(skyDay * twilight, (NIGHT_SKY_CDM2 * Math.PI) / LUX_PER_UNIT);
-    const e = lum(s.sunE) * sunH + eSky + lum(s.moonE) * Math.max(Math.sin(s.moon.apparentAltitude), 0);
+    const eLamps = (this.lampLux * lampsOn(s.sun.altitude)) / LUX_PER_UNIT;
+    const e = lum(s.sunE) * sunH + eSky + lum(s.moonE) * Math.max(Math.sin(s.moon.apparentAltitude), 0) + eLamps;
     const sceneLum = (0.16 * e) / Math.PI; // average albedo
     const absCd = sceneLum * LUX_PER_UNIT;
     return exposureKey(absCd) / Math.max(sceneLum, 1e-12);
@@ -517,11 +520,29 @@ export class SkySystem {
   }
 }
 
+/**
+ * Street lamps and the other lights that a photocell works: 0 off .. 1 on. They come on some
+ * twenty minutes after sunset and go off as long before sunrise.
+ */
+export function lampsOn(sunAltitudeRad: number): number {
+  const d = (sunAltitudeRad * 180) / Math.PI;
+  const t = Math.min(1, Math.max(0, (-1.6 - d) / 1.2)); // off above -1.6 deg, full below -2.8 deg
+  return t * t * (3 - 2 * t);
+}
+
 /** Target log-average scene value (after pre-exposure) as a function of absolute luminance in cd/m2. */
 export function exposureKey(absCdM2: number): number {
   const l = Math.log10(Math.max(absCdM2, 1e-6));
-  // night scenes are rendered darker than day scenes, as the eye and a sensible photographer would
-  const t = Math.min(1, Math.max(0, (l + 2.0) / 4.0)); // 0 at 0.01 cd/m2, 1 at 100 cd/m2
-  const s = t * t * (3 - 2 * t);
-  return 0.014 + (0.2 - 0.014) * s;
+  // Night scenes are rendered darker than day scenes, as the eye sees them and a sensible
+  // photographer takes them: a street under its lamps (about 1 cd/m2) two stops under daylight,
+  // a moonlit field (0.01) nearly four.
+  const pts = [-3, 0.014, -1, 0.03, 0, 0.05, 1, 0.09, 2.5, 0.2];
+  if (l <= pts[0]) return pts[1];
+  for (let i = 2; i < pts.length; i += 2) {
+    if (l <= pts[i]) {
+      const f = (l - pts[i - 2]) / (pts[i] - pts[i - 2]);
+      return Math.exp(Math.log(pts[i - 1]) + (Math.log(pts[i + 1]) - Math.log(pts[i - 1])) * f);
+    }
+  }
+  return pts[pts.length - 1];
 }

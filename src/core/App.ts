@@ -3,7 +3,7 @@ import { G } from './globals';
 import { QUALITY, detectGpu, type GpuInfo, type Quality, type QualityName } from './quality';
 import { WorldClock } from './WorldClock';
 import { SkySystem, LUX_PER_UNIT, exposureKey } from '../sky/SkySystem';
-import { PostChain } from '../post/PostChain';
+import { METER_LEVELS, PostChain } from '../post/PostChain';
 import { FirstPersonControls, type GroundProbe } from '../controls/FirstPerson';
 import { installMaterialPatches } from '../materials/patch';
 import { llToWorld, worldToLl } from '../geo/projection';
@@ -237,7 +237,7 @@ export class App {
       this.camera.layers.set(0);
     }
     r.setRenderTarget(null);
-    post.finish(nowSec, this.exposure);
+    post.finish(nowSec, this.exposure, LUX_PER_UNIT / this.exposure);
     this.governor(dt);
   }
 
@@ -248,14 +248,32 @@ export class App {
     const sceneLum = measured / p.meteredExposure; // engine radiance units
     const absCd = sceneLum * LUX_PER_UNIT;
     const target = exposureKey(absCd) * Math.pow(2, this.exposureBias);
-    const desired = Math.min(Math.max(target / Math.max(sceneLum, 1e-12), 0.3), 5e8);
+    let desired = Math.min(Math.max(target / Math.max(sceneLum, 1e-12), 0.3), 5e8);
+    // After dark the lights set a ceiling, as glare does for the eye: the exposure that shows a
+    // starlit field would turn lit windows, and the lamps of a town across the bay, into sheets of
+    // white. So the level that all but the brightest 0.3 % of the picture lies under is found, and
+    // kept at or below white. By day that part is the sky or the sun's glitter, and is left to burn out.
+    const dark = 1 - Math.min(1, Math.max(0, (Math.log10(Math.max(absCd, 1e-6)) + 0.3) / 1.3)); // 0 above 10 cd/m2, 1 below 0.5
+    if (dark > 0) {
+      const share = 0.003;
+      const over = p.meteredOver;
+      let level: number;
+      if (over[0] < share) {
+        level = METER_LEVELS[0] * Math.sqrt(Math.max(over[0] / share, 0.02));
+      } else if (over[3] >= share) {
+        level = METER_LEVELS[3] * 4;
+      } else {
+        let k = 0;
+        while (k < 2 && over[k + 1] >= share) k++;
+        const f = Math.log(over[k] / share) / Math.log(over[k] / Math.max(over[k + 1], 1e-5));
+        level = METER_LEVELS[k] * Math.pow(METER_LEVELS[k + 1] / METER_LEVELS[k], Math.min(1, Math.max(0, f)));
+      }
+      const ceiling = (p.meteredExposure * METER_LEVELS[1]) / level;
+      if (ceiling < desired) desired = Math.exp(Math.log(desired) + (Math.log(ceiling) - Math.log(desired)) * dark);
+    }
     const rate = desired < this.exposure ? 3.2 : 1.6; // eyes adapt faster to bright than to dark
     const a = 1 - Math.exp(-dt * rate);
     this.exposure = Math.exp(Math.log(this.exposure) + (Math.log(desired) - Math.log(this.exposure)) * a);
-    // scotopic look once the scene is really dark
-    const l = Math.log10(Math.max(absCd, 1e-6));
-    const n = 1 - Math.min(1, Math.max(0, (l + 2.6) / 2.4));
-    p.night = n * n * (3 - 2 * n);
   }
 
   /** Dynamic resolution: trade pixels for frame rate on slow machines, give them back when there is headroom. */

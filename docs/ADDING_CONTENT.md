@@ -93,14 +93,24 @@ and registered in `src/world.ts`. To belong to the same world it should:
   `data.workers` so decoding stays off the main thread, with an `idle()` that reports when it is done;
 * **be lit like everything else**: include `SHADOW_PARS` and `AERIAL_PARS` in its fragment shader,
   spread `shadows.uniforms` and the globals `G` into its uniforms, compute
-  `albedo × (uKeyColor × N·L × sunVisibility(...) / π + ambient)` and finish with `applyAerial(...)`.
-  Positions are passed relative to the camera (`vRel`), which keeps precision 20 km from the origin;
+  `albedo × (uKeyColor × N·L × sunVisibility(...) / π + ambient + lampLight(vRel) / π)` and finish
+  with `applyAerial(...)`. `lampLight` is the street lamps' light on level ground at that spot; it
+  comes with `SHADOW_PARS` and is zero by day. Positions are passed relative to the camera (`vRel`),
+  which keeps precision 20 km from the origin. Mind the limit of 16 textures to a material that
+  WebGL 2 guarantees: the ground's shader is at it;
 * **cast shadows**: soft things (foliage) add a mesh to `shadows.occluders` that draws their height
   from above; hard-edged things add their top faces and edge "skirts" to `shadows.solids`
   (`Buildings.install` shows both in thirty lines). Call `shadows.touch()` when they change;
 * **be solid** if you should not walk through it: extend `app.ground.collide` in `src/world.ts`;
 * **respect the quality tier** (`src/core/quality.ts`): draw distance and density come from there,
   so that the low tier stays light.
+
+## Add a kind of street lamp
+
+Lamp types are a table at the top of `src/town/StreetLights.ts`: height, arm, luminous flux, the
+shape of the pool of light, colour. Append a row, give it a model in `lampModel` (a few tubes and
+boxes), and have `pipeline/build_lights.py` write its index for the streets that should have it.
+To move, add or remove single lamps, edit the rules in that script: it re-runs in a second.
 
 ## Checking your work
 

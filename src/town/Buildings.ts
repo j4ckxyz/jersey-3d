@@ -344,7 +344,10 @@ export class Buildings implements WorldModule {
     const evening = hour >= 12 ? 0.5 - 0.42 * smooth(22, 24.5, hour) : 0.08 - 0.05 * smooth(0, 2, hour) + 0.3 * smooth(5.5, 7.5, hour);
     const shops = hour >= 12 ? 0.75 - 0.5 * smooth(18.5, 23, hour) : 0.25 + 0.5 * smooth(7, 9, hour);
     const unit = G.uExposure.value / LUX_PER_UNIT;
-    this.uNight.value.set(dusk * evening, 55 * unit, dusk * shops + (1 - dusk) * 0.85 * smooth(8, 9, hour) * (1 - smooth(17.5, 18.5, hour)), 110 * unit);
+    // (a white wall in a lit room is some 15 cd/m2 seen through the window; in a shop, more)
+    const shopsLit = dusk * shops + (1 - dusk) * 0.85 * smooth(8, 9, hour) * (1 - smooth(17.5, 18.5, hour));
+    G.uShopsLit.value = shopsLit;
+    this.uNight.value.set(dusk * evening, 15 * unit, shopsLit, 24 * unit);
   }
 
   private want(tx: number, ty: number): BuildingTile | null {
@@ -510,6 +513,7 @@ export class Buildings implements WorldModule {
       skirts.frustumCulled = false;
       skirts.matrixAutoUpdate = false;
       skirts.userData.rect = rect;
+      skirts.userData.skirt = true;
       this.shadows.solids.add(skirts);
       t.skirts = skirts;
     }

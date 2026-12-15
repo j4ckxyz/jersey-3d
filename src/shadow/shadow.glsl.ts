@@ -1,3 +1,5 @@
+import { LAMP_PARS } from '../town/lamp.glsl';
+
 /**
  * Sun shadows, for every material. The world keeps two "shadow height" maps (see
  * shadow/ShadowField.ts): for each point on the map, the height below which the sun is hidden
@@ -13,8 +15,11 @@
  * Buildings and other hard-edged things have maps of their own, with no blur in them: one over
  * the same ground as the near map and a fine one (cells of 12 - 30 cm) around the viewer. Their
  * shadows are drawn into these exactly, so a wall's shadow on the street is a straight line.
+ *
+ * The light of the street lamps (town/lamp.glsl.ts) rides along in the same chunk and the same
+ * set of uniforms: whatever takes the sun's shadows takes the lamps' light too.
  */
-export const SHADOW_PARS = /* glsl */ `
+const SHADOW_CORE = /* glsl */ `
 #ifndef SHADOW_PARS
 #define SHADOW_PARS
 uniform sampler2D uShadowNear;
@@ -175,3 +180,5 @@ float skyVisibility(vec3 rel, float y) {
 }
 #endif
 `;
+
+export const SHADOW_PARS = SHADOW_CORE + LAMP_PARS;
