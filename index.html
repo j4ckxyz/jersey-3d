@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jersey 3D</title>
+    <link rel="icon" href="data:," />
+    <meta name="description" content="A true-to-scale, photorealistic, first-person 3D map of Jersey, Channel Islands." />
+    <style>html,body{color:#e8edf2;background:#0b0f14;height:100%;margin:0;font:13px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif;overflow:hidden}#view{outline:none;width:100%;height:100%;display:block;position:fixed;inset:0}#loading{z-index:50;background:#0b0f14;flex-direction:column;justify-content:center;align-items:center;transition:opacity .6s;display:flex;position:fixed;inset:0}#loading.done{opacity:0;pointer-events:none}#loading h1{letter-spacing:.32em;margin:0 0 6px;font-size:22px;font-weight:300}#loading p{opacity:.55;letter-spacing:.08em;margin:0 0 22px}#bar{background:#ffffff1f;width:240px;height:2px;overflow:hidden}#bar i{background:#9fd0ff;width:0%;height:100%;transition:width .25s;display:block}#loadmsg{opacity:.5;min-height:16px;margin-top:12px;font-size:12px}</style>
+    <script type="module" crossorigin src="./assets/index-Bb5QMBxc.js"></script>
+  </head>
+  <body>
+    <canvas id="view" tabindex="0"></canvas>
+    <div id="loading">
+      <h1>JERSEY</h1>
+      <p>49.21&deg;N &nbsp;2.13&deg;W</p>
+      <div id="bar"><i></i></div>
+      <div id="loadmsg">Starting&hellip;</div>
+    </div>
+    <div id="hud"></div>
+  </body>
+</html>
